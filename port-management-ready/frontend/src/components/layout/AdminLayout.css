@@ -1,0 +1,195 @@
+:root {
+  --sidebar-collapsed-width: 80px;
+  --sidebar-expanded-width: 250px; /* Largeur idéale pour "Paramètres de la société" */
+  --sidebar-bg: #111827;
+  --sidebar-hover-bg: rgba(255, 255, 255, 0.06);
+  --sidebar-active-bg: #2563eb;
+  --sidebar-text: #9ca3af;
+  --sidebar-text-active: #ffffff;
+  --sidebar-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Conteneur principal */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  margin: 0;
+  padding: 0;
+}
+
+/* Sidebar fixée à gauche (état fermé / réduit) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: var(--sidebar-collapsed-width);
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  overflow: hidden;
+  z-index: 1000;
+  transition: width var(--sidebar-transition);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Ouverture au survol de la Sidebar */
+.sidebar:hover {
+  width: var(--sidebar-expanded-width);
+}
+
+/* Contenu de la page (état fermé par défaut) */
+.app-content {
+  flex: 1;
+  margin-left: var(--sidebar-collapsed-width);
+  width: calc(100% - var(--sidebar-collapsed-width));
+  transition: margin-left var(--sidebar-transition), width var(--sidebar-transition);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* DÉCALAGE ET RÉDUCTION DE LARGEUR QUAND LA SIDEBAR EST SURVOLÉE */
+.sidebar:hover ~ .app-content {
+  margin-left: var(--sidebar-expanded-width);
+  width: calc(100% - var(--sidebar-expanded-width));
+}
+
+.app-content__inner {
+  padding: 1.5rem 2rem;
+  width: 100%;
+}
+
+/* Header & Logo */
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.sidebar-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity var(--sidebar-transition);
+}
+
+.sidebar:hover .sidebar-title {
+  opacity: 1;
+}
+
+/* Navigation Links */
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-links::-webkit-scrollbar {
+  display: none;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 24px;
+  margin: 0 8px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  width: calc(100% - 16px);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-item i {
+  font-size: 1.2rem;
+  min-width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-text {
+  opacity: 0;
+  transition: opacity var(--sidebar-transition);
+}
+
+.sidebar:hover .sidebar-text {
+  opacity: 1;
+}
+
+.sidebar-item:hover {
+  background: var(--sidebar-hover-bg);
+  color: #ffffff;
+}
+
+.sidebar-item.active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-text-active);
+  font-weight: 600;
+}
+
+/* Footer & Profil */
+.sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logout-item {
+  color: #ef4444;
+}
+
+.logout-item:hover {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+/* Role Badge */
+.sidebar-role {
+  margin: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--sidebar-transition);
+}
+
+.sidebar:hover .sidebar-role {
+  opacity: 1;
+}

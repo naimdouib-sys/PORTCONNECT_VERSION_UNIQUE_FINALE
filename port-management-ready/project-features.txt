@@ -1,0 +1,2699 @@
+﻿
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\AddRatingModal.jsx ==========
+
+import { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import axiosInstance from '../../api/axiosInstance'
+export default function AddRatingModal({ clientId, cargoId, show, onClose }) {
+  const [score, setScore] = useState(5)
+  const [comment, setComment] = useState('')
+  const handleSubmit = async (e) => {
+    await axiosInstance.post('/clients/ratings/', { client: clientId, cargo: cargoId, score, comment })
+    <div className="modal d-block" style={{ background: 'rgba(0,0,0,0.5)' }}>
+      <div className="modal-dialog">
+        <div className="modal-content">
+          <div className="modal-header">
+            <h5 className="modal-title">Ã‰valuer la satisfaction client</h5>
+            <button className="btn-close" onClick={onClose}></button>
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body">
+                <label className="form-label">Note (1 Ã  5)</label>
+                      onClick={() => setScore(n)}
+                <label className="form-label">Commentaire (optionnel)</label>
+                <textarea className="form-control" rows={3} value={comment} onChange={(e) => setComment(e.target.value)} />
+            <div className="modal-footer">
+              <button type="button" className="btn btn-secondary" onClick={onClose}>Annuler</button>
+          </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\AgenciesPage.jsx ==========
+import React, { useEffect, useState, useMemo } from 'react';
+import axiosInstance from '../../api/axiosInstance';
+function AgencyModal({ isOpen, onClose, onSubmit, initialData }) {
+  const [formData, setFormData] = useState({
+    address: '',
+  useEffect(() => {
+      setFormData({
+        address: initialData.address || '',
+      setFormData({
+        address: '',
+        className="modal-backdrop fade show"
+        onClick={onClose}
+      {/* Modal Dialog */}
+        className="modal fade show d-block"
+        aria-modal="true"
+        <div className="modal-dialog modal-dialog-centered modal-lg">
+          <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+            <div className="modal-header border-bottom p-4 bg-white d-flex align-items-center justify-content-between">
+                  <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.15rem' }}>
+                onClick={onClose}
+            {/* Form */}
+            <form
+              onSubmit={(e) => {
+                onSubmit(formData);
+              <div className="modal-body p-4 row g-3" style={{ backgroundColor: '#ffffff' }}>
+                  <label className="form-label fw-semibold text-secondary small mb-1">
+                      className="form-control rounded-end-3"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">Ville</label>
+                      className="form-control rounded-end-3"
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">
+                      className="form-control rounded-end-3"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">TÃ©l. Mobile</label>
+                      className="form-control rounded-end-3"
+                      value={formData.phone_mobile}
+                      onChange={(e) => setFormData({ ...formData, phone_mobile: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">TÃ©l. Fixe</label>
+                      className="form-control rounded-end-3"
+                      value={formData.phone_fixe}
+                      onChange={(e) => setFormData({ ...formData, phone_fixe: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">Fax</label>
+                      className="form-control rounded-end-3"
+                      value={formData.fax}
+                      onChange={(e) => setFormData({ ...formData, fax: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">
+                      className="form-control rounded-end-3"
+                      value={formData.employee_count}
+                      onChange={(e) => setFormData({ ...formData, employee_count: e.target.value })}
+                  <label className="form-label fw-semibold text-secondary small mb-1">
+                      className="form-control rounded-end-3"
+                      value={formData.address}
+                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                        Activer ou dÃ©sactiver l'agence dans la plateforme
+                    <div className="form-check form-switch m-0 p-0 d-flex align-items-center">
+                        className="form-check-input m-0 cursor-pointer"
+                        checked={formData.is_active}
+                        onChange={(e) => setFormData({ ...formData, is_active: e.target.checked })}
+                        className="form-check-label fw-semibold small mb-0 ms-2 cursor-pointer"
+                        style={{ color: formData.is_active ? '#059669' : '#dc2626' }}
+                        {formData.is_active ? 'Active' : 'Inactive'}
+              <div className="modal-footer border-top bg-light p-3 px-4 d-flex justify-content-end align-items-center gap-2">
+                  onClick={onClose}
+            </form>
+  const [agencies, setAgencies] = useState([]);
+  const [defaultCompanyId, setDefaultCompanyId] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedAgency, setSelectedAgency] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all'); // 'all' | 'active' | 'inactive'
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const loadData = async () => {
+        axiosInstance.get('/api/companies/agencies/'),
+        axiosInstance.get('/api/companies/companies/'),
+      const fetchedCompanies = companiesRes.data.results ?? companiesRes.data;
+      if (fetchedCompanies.length > 0) setDefaultCompanyId(fetchedCompanies[0].id);
+  useEffect(() => {
+    loadData();
+  useEffect(() => {
+  const handleCreateOrUpdate = async (formData) => {
+      const payload = { ...formData, company: defaultCompanyId };
+        await axiosInstance.put(`/api/companies/agencies/${selectedAgency.id}/`, payload);
+        await axiosInstance.post('/api/companies/agencies/', payload);
+      setIsModalOpen(false);
+      await loadData();
+  const handleDelete = async (id) => {
+      await axiosInstance.delete(`/api/companies/agencies/${id}/`);
+      await loadData();
+          onClick={() => {
+            setIsModalOpen(true);
+      {/* 2. TABLEAU DE BORD / CARTES KPI */}
+            onClick={() => setStatusFilter('all')}
+            onClick={() => setStatusFilter('active')}
+            onClick={() => setStatusFilter('inactive')}
+              className="form-control border-0 bg-transparent shadow-none"
+      {/* 4. TABLEAU DES DONNÃ‰ES */}
+              <div className="table-responsive">
+                <table className="table align-middle table-hover mb-0">
+                            {agency.city || agency.address ? (
+                                {agency.address && (
+                                    {agency.address}
+                                padding: '2px 10px',
+                                padding: '2px 10px',
+                                onClick={() => {
+                                  setIsModalOpen(true);
+                                onClick={() => handleDelete(agency.id)}
+                </table>
+                    onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                      onClick={() => setCurrentPage(page)}
+                    onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                    className="form-select form-select-sm rounded-3 border ms-2"
+      {/* 5. MODALE DE FORMULAIRE */}
+      <AgencyModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleCreateOrUpdate}
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\ArrivalsPage.jsx ==========
+import { useEffect, useState, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import axiosInstance from '../../api/axiosInstance'
+  fetchArrivals, planArrival, updateArrival, deleteArrival
+const emptyForm = {
+  const dispatch = useDispatch()
+  const [voyages, setVoyages] = useState([])
+  const [ports, setPorts] = useState([])
+  const [docks, setDocks] = useState([])
+  const [positions, setPositions] = useState([])
+  const [form, setForm] = useState(emptyForm)
+  const [editingId, setEditingId] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedPort, setSelectedPort] = useState('')
+  const [selectedStatus, setSelectedStatus] = useState('')
+  useEffect(() => {
+    dispatch(fetchArrivals())
+      axiosInstance.get('/api/operations/voyages/'),
+      axiosInstance.get('/api/companies/ports/'),
+      axiosInstance.get('/api/operations/docks/'),
+  }, [dispatch])
+  // Charger les positions quand le port change dans le formulaire
+  useEffect(() => {
+    if (!form.port) {
+    axiosInstance.get('/api/companies/port-positions/', {
+      params: { port: form.port },
+  }, [form.port])
+  // Statistiques du Tableau de bord (Haut de page)
+  const openCreate = () => {
+    setEditingId(null)
+    setForm(emptyForm)
+    setShowModal(true)
+  const handleEdit = (arrival) => {
+    setEditingId(arrival.id)
+    setForm({
+    setShowModal(true)
+  const handleSubmit = async (event) => {
+    const cleanedForm = {
+      ...form,
+      dock: form.dock || null,
+      position: form.position || null,
+    if (editingId) {
+      await dispatch(updateArrival({ id: editingId, ...cleanedForm }))
+      await dispatch(planArrival(cleanedForm))
+    setShowModal(false)
+    setForm(emptyForm)
+    setEditingId(null)
+  const handleDelete = (id) => {
+    dispatch(deleteArrival(id))
+  const formatDate = (dateStr) => {
+        <button className="btn btn-primary btn-sm rounded-3 px-3 py-2 fw-medium d-flex align-items-center gap-2" onClick={openCreate}>
+      {/* 3. TABLEAU DE BORD / CARTES KPI */}
+            onClick={() => setSelectedStatus('')}
+            onClick={() => setSelectedStatus('planned')}
+            onClick={() => setSelectedStatus('confirmed')}
+            onClick={() => setSelectedStatus('arrived')}
+            onClick={() => setSelectedStatus('delayed')}
+            className="form-select form-select-sm bg-white rounded-3 border shadow-sm text-secondary"
+              onClick={() => {
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. TABLEAU */}
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                          <td className="text-secondary px-2 py-3">{formatDate(a.arrival_date)}</td>
+                              style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+                              <button className="btn btn-sm btn-icon btn-light text-secondary border-0" onClick={() => handleEdit(a)} 
+title="Modifier">
+                              <button className="btn btn-sm btn-icon btn-light text-danger border-0" onClick={() => handleDelete(a.id)} 
+title="Supprimer">
+              </table>
+          <select className="form-select form-select-sm rounded-3 w-auto" style={{ fontSize: '0.8125rem' }}>
+      {/* MODAL PLANIFIER / MODIFIER (UPDATED DESIGN) */}
+      {showModal && (
+        <div className="modal d-block" style={{ backgroundColor: 'rgba(15, 23, 42, 0.5)' }}>
+          <div className="modal-dialog modal-lg modal-dialog-centered">
+            <div className="modal-content border-0 shadow-lg rounded-4 p-2">
+              <div className="modal-header border-bottom-0 pt-3 px-4 pb-0 d-flex align-items-start justify-content-between">
+                    <h5 className="modal-title fw-bold text-dark mb-1">
+                      {editingId ? "Modifier l'arrivÃ©e" : "Planifier une arrivÃ©e"}
+                      Remplissez les informations pour planifier l'arrivÃ©e d'un navire au port.
+                  onClick={() => setShowModal(false)}
+              <form onSubmit={handleSubmit}>
+                <div className="modal-body p-4">
+                      <label className="form-label fw-semibold text-secondary small">
+                          className="form-select border-start-0 rounded-end-3" 
+                          value={form.voyage} 
+                          onChange={(e) => setForm({ ...form, voyage: e.target.value })} 
+                      <label className="form-label fw-semibold text-secondary small">
+                          className="form-select border-start-0 rounded-end-3" 
+                          value={form.port} 
+                          onChange={(e) => setForm({ ...form, port: e.target.value, position: '' })} 
+                      <label className="form-label fw-semibold text-secondary small">
+                          className="form-select border-start-0 rounded-end-3" 
+                          value={form.dock} 
+                          onChange={(e) => setForm({ ...form, dock: e.target.value })}
+                      <label className="form-label fw-semibold text-secondary small">
+                          className="form-select border-start-0 rounded-end-3" 
+                          value={form.position} 
+                          onChange={(e) => setForm({ ...form, position: e.target.value })}
+                      <label className="form-label fw-semibold text-secondary small">
+                        className="form-control rounded-3" 
+                        value={form.arrival_date} 
+                        onChange={(e) => setForm({ ...form, arrival_date: e.target.value })} 
+                      <label className="form-label fw-semibold text-secondary small">
+                          className="form-control border-start-0 rounded-end-3" 
+                          value={form.eta} 
+                          onChange={(e) => setForm({ ...form, eta: e.target.value })} 
+                      <label className="form-label fw-semibold text-secondary small">
+                          className="form-select border-start-0 rounded-end-3" 
+                          value={form.status} 
+                          onChange={(e) => setForm({ ...form, status: e.target.value })}
+                    <span>Assurez-vous que toutes les informations sont correctes avant de planifier l'arrivÃ©e.</span>
+                  {form.position && (() => {
+                    const sel = positions.find((p) => p.id === Number(form.position))
+                <div className="modal-footer border-top pt-3 px-4 pb-2 gap-2">
+                    onClick={() => setShowModal(false)}
+                    <span>{editingId ? 'Enregistrer' : 'Planifier'}</span>
+              </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\CargoFormModal.jsx ==========
+import React, { useState, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { createCargo, updateCargo, addCargoProduct, deleteCargoProduct, fetchProducts } from '../../features/cargo/cargoSlice'
+import { fetchClients } from '../../features/clients/clientsSlice'
+import { fetchVoyages } from '../../features/operations/operationsSlice'
+const emptyForm = {
+export default function CargoFormModal({ show, onClose, cargoToEdit }) {
+  const dispatch = useDispatch()
+  const [form, setForm] = useState(emptyForm)
+  const [newProductId, setNewProductId] = useState('')
+  const [newProductQty, setNewProductQty] = useState(1)
+  useEffect(() => {
+      dispatch(fetchProducts())
+      dispatch(fetchClients())
+      dispatch(fetchVoyages())
+  }, [show, dispatch])
+  useEffect(() => {
+    if (cargoToEdit) {
+      setForm({
+        reference: cargoToEdit.reference ?? '',
+        client: cargoToEdit.client ?? '',
+        voyage: cargoToEdit.voyage ?? '',
+        boat: cargoToEdit.boat ?? '',
+        category: cargoToEdit.category ?? 'Perishables',
+        total_weight: cargoToEdit.total_weight ?? '',
+        weight_unit: cargoToEdit.weight_unit ?? 'kg',
+        volume: cargoToEdit.volume ?? '',
+        is_dangerous: cargoToEdit.is_dangerous ?? false,
+        temperature: cargoToEdit.temperature ?? '',
+        owner_company: cargoToEdit.owner_company ?? '',
+        priority: cargoToEdit.priority ?? 'Medium',
+        status: cargoToEdit.status ?? 'pending',
+        departure_date: cargoToEdit.departure_date ?? '',
+        arrival_date: cargoToEdit.arrival_date ?? '',
+        special_instructions: cargoToEdit.special_instructions ?? '',
+      setForm(emptyForm)
+  }, [cargoToEdit, show])
+  const handleChange = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: value }))
+  const handleSubmit = async (e) => {
+      ...form,
+      client: form.client ? parseInt(form.client, 10) : null,
+      voyage: form.voyage ? parseInt(form.voyage, 10) : null,
+      total_weight: form.total_weight ? parseFloat(form.total_weight) : 0,
+      volume: form.volume ? parseFloat(form.volume) : 0,
+      departure_date: form.departure_date || null,
+      arrival_date: form.arrival_date || null,
+    if (cargoToEdit) {
+      await dispatch(updateCargo({ id: cargoToEdit.id, ...payload }))
+      await dispatch(createCargo(payload))
+  const handleAddProduct = async () => {
+    if (!newProductId || !cargoToEdit) return
+    await dispatch(addCargoProduct({
+      cargo: cargoToEdit.id,
+      className="modal show d-block fade show"
+      <div className="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+          className="modal-content border-0 shadow-lg rounded-4 overflow-hidden"
+          <div className="modal-header border-bottom px-4 py-3 bg-white align-items-center">
+                <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.125rem', letterSpacing: '-0.01em' }}>
+                  {cargoToEdit ? 'Modifier la Cargaison' : 'Nouvelle Cargaison'}
+                  {cargoToEdit
+                    ? 'Mettre Ã  jour les informations et produits de la cargaison'
+              onClick={onClose}
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="d-flex flex-column overflow-hidden flex-grow-1">
+            <div className="modal-body p-4 bg-white overflow-y-auto">
+                {/* 1. Informations GÃ©nÃ©rales */}
+                      Informations GÃ©nÃ©rales
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.reference}
+                      onChange={handleChange('reference')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-select border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.client}
+                      onChange={handleChange('client')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-select border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.voyage}
+                      onChange={handleChange('voyage')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.boat}
+                      onChange={handleChange('boat')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.owner_company}
+                      onChange={handleChange('owner_company')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-select border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.category}
+                      onChange={handleChange('category')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 py-2 text-dark"
+                      value={form.total_weight}
+                      onChange={handleChange('total_weight')}
+                      className="form-select border-start-0 rounded-end-3 text-dark fw-medium"
+                      value={form.weight_unit}
+                      onChange={handleChange('weight_unit')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.volume}
+                      onChange={handleChange('volume')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-select border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.priority}
+                      onChange={handleChange('priority')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-select border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.status}
+                      onChange={handleChange('status')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.temperature}
+                      onChange={handleChange('temperature')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.departure_date}
+                      onChange={handleChange('departure_date')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.arrival_date}
+                      onChange={handleChange('arrival_date')}
+                    <div className="form-check form-switch mb-0">
+                        className="form-check-input shadow-none"
+                        checked={form.is_dangerous}
+                        onChange={handleChange('is_dangerous')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.special_instructions}
+                      onChange={handleChange('special_instructions')}
+                {cargoToEdit && (
+                      {cargoToEdit.cargo_products?.map((cp) => (
+                            onClick={() => dispatch(deleteCargoProduct(cp.id))}
+                      {(!cargoToEdit.cargo_products || cargoToEdit.cargo_products.length === 0) && (
+                            className="form-select border-start-0 rounded-end-3 py-2 text-dark"
+                          className="form-control rounded-3 py-2 text-dark"
+                          onClick={handleAddProduct}
+            <div className="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-end gap-2">
+                onClick={onClose}
+                <span>{cargoToEdit ? 'Enregistrer' : 'CrÃ©er la cargaison'}</span>
+          </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\CargoPage.jsx ==========
+import React, { useState, useEffect, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchCargos, deleteCargo, clearCargoError } from '../../features/cargo/cargoSlice'
+import CargoFormModal from './CargoFormModal'
+  const dispatch = useDispatch()
+  const [search, setSearch] = useState('')
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [showModal, setShowModal] = useState(false)
+  const [editingCargo, setEditingCargo] = useState(null)
+  useEffect(() => {
+    dispatch(clearCargoError())
+    dispatch(fetchCargos())
+  }, [dispatch])
+  const handleOpenCreate = () => {
+    setEditingCargo(null)
+    setShowModal(true)
+  const handleOpenEdit = (cargo) => {
+    setEditingCargo(cargo)
+    setShowModal(true)
+  const handleDelete = (cargo) => {
+    dispatch(deleteCargo(cargo.id))
+            onClick={handleOpenCreate}
+            onClick={() => dispatch(clearCargoError())}
+      {/* 3. TABLEAU DE BORD / CARTES KPI (KPI DASHBOARD) */}
+            onClick={() => setStatusFilter('all')}
+            onClick={() => setStatusFilter('in_transit')}
+            onClick={() => setStatusFilter('at_port')}
+            onClick={() => setStatusFilter('delivered')}
+              className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DES TABLEAUX */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                              padding: '2px 10px',
+                                  padding: '2px 10px',
+                                  padding: '2px 10px',
+                              padding: '2px 10px',
+                              padding: '2px 10px',
+                              onClick={() => handleOpenEdit(cargo)}
+                              onClick={() => handleDelete(cargo)}
+            </table>
+          {/* Pied du tableau */}
+      {/* Modal Formulaire */}
+      <CargoFormModal
+        show={showModal}
+        cargoToEdit={editingCargo}
+          setShowModal(false)
+          setEditingCargo(null)
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\ClientsPage.jsx ==========
+import React, { useState, useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+  fetchClients,
+  createClient,
+  updateClient,
+  deleteClient,
+  const dispatch = useDispatch();
+  const [search, setSearch] = useState('');
+  const [filterType, setFilterType] = useState('all');
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState({
+    address: '',
+  useEffect(() => {
+    dispatch(fetchClients());
+  }, [dispatch]);
+  const resetForm = () => {
+    setForm({
+      address: '',
+    setEditing(null);
+    setShowForm(false);
+  const handleEdit = (client) => {
+    setForm({
+      address: client.address || '',
+    setEditing(client);
+    setShowForm(true);
+  const handleSubmit = async (e) => {
+    if (editing) {
+      await dispatch(updateClient({ id: editing.id, ...form }));
+      await dispatch(createClient(form));
+    resetForm();
+  const handleDelete = async (client) => {
+    await dispatch(deleteClient(client.id));
+        c.address?.toLowerCase().includes(search.toLowerCase());
+            GÃ©rez votre liste de clients, coordonnÃ©es et informations.
+          onClick={() => {
+            resetForm();
+            setShowForm(true);
+      {/* 2. TABLEAU DE BORD / CARTES KPI */}
+            onClick={() => setFilterType('all')}
+            onClick={() => setFilterType('entreprise')}
+            onClick={() => setFilterType('startup')}
+              className="form-control border-0 bg-transparent shadow-none"
+            onClick={() => dispatch(fetchClients())}
+      {/* 4. TABLEAU DES CLIENTS */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                                  padding: '2px 10px',
+                          {client.address ? (
+                              <span>{client.address}</span>
+                                {client.created_at
+                                  ? new Date(client.created_at).toLocaleDateString('fr-FR')
+                                {client.created_at
+                                  ? new Date(client.created_at).toLocaleTimeString('fr-FR', {
+                              onClick={() => handleEdit(client)}
+                              onClick={() => handleDelete(client)}
+            </table>
+      {/* 5. MODALE POP-UP SMART PORT MANAGEMENT DESIGN */}
+      {showForm && (
+        <div className="sp-modal-overlay">
+          <div className="sp-modal-card">
+            <div className="sp-modal-header">
+                  <h2>{editing ? 'Modifier la Fiche Client' : 'Nouveau Client'}</h2>
+                    {editing
+                      ? 'Mettez Ã  jour les coordonnÃ©es et informations du client.'
+              <button type="button" className="sp-close-btn" onClick={resetForm} aria-label="Fermer">
+            {/* FORM BODY */}
+            <form onSubmit={handleSubmit} noValidate className="sp-modal-form">
+              <div className="sp-modal-body">
+                <div className="sp-form-grid">
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        value={form.type}
+                        onChange={(e) => setForm({ ...form, type: e.target.value })}
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        value={form.phone_fixe}
+                        onChange={(e) => setForm({ ...form, phone_fixe: e.target.value })}
+                        value={form.address}
+                        onChange={(e) => setForm({ ...form, address: e.target.value })}
+              <div className="sp-modal-footer">
+                <button type="button" className="sp-btn sp-btn-secondary" onClick={resetForm}>
+                  {editing ? 'Enregistrer' : 'CrÃ©er le client'}
+            </form>
+      {/* SMART PORT MODAL STYLES */}
+        .sp-modal-overlay {
+          padding: 20px;
+        .sp-modal-card {
+          animation: spModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        @keyframes spModalIn {
+          from { opacity: 0; transform: translateY(8px) scale(0.99); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        .sp-modal-header {
+          padding: 20px 28px;
+          padding: 8px;
+        .sp-modal-form {
+        .sp-modal-body {
+          padding: 24px 28px;
+        /* FORM GRID */
+        .sp-form-grid {
+          .sp-form-grid { grid-template-columns: 1fr; }
+          padding: 0 14px;
+          padding: 0 36px 0 14px;
+        .sp-modal-footer {
+          padding: 16px 28px;
+          padding: 0 20px;
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\EmployeeDashboard.jsx ==========
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+  BarChart, Bar, PieChart, Pie, Cell,
+  AreaChart, Area, Legend
+} from 'recharts'
+import { fetchEmployeeStats } from '../../features/operations/employeeStatsSlice'
+  const dispatch = useDispatch()
+  useEffect(() => {
+    dispatch(fetchEmployeeStats())
+  }, [dispatch])
+  if (loading || !stats) return <div className="p-4 text-center text-muted">Chargement du tableau de bord...</div>
+                <AreaChart data={stats.daily_arrivals || []}>
+                </AreaChart>
+                <PieChart>
+                </PieChart>
+                  <PieChart>
+                  </PieChart>
+                <BarChart data={stats.monthly_stats || mockMonthlyData}>
+                </BarChart>
+      {/* 3. LIGNE DES TABLEAUX */}
+            <div className="table-responsive">
+              <table className="table table-borderless table-hover align-middle mb-0">
+                <thead className="table-light text-muted small">
+              </table>
+            <div className="table-responsive">
+              <table className="table table-borderless table-hover align-middle mb-0">
+                <thead className="table-light text-muted small">
+              </table>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\FleetPage.jsx ==========
+import React, { useState, useEffect, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchBoats, fetchBoatsAtSea, deleteBoat, createBoat, updateBoat } from '../../features/fleet/fleetSlice'
+import { fetchAuditLogsRecent } from '../../features/admin/adminStatsSlice'
+import BoatFormModal from '../../components/fleet/BoatFormModal'
+  const dispatch = useDispatch()
+  const [search, setSearch] = useState('')
+  const [sortBy, setSortBy] = useState('name')
+  const [showModal, setShowModal] = useState(false)
+  const [editingBoat, setEditingBoat] = useState(null)
+  useEffect(() => {
+    dispatch(fetchBoats())
+    dispatch(fetchBoatsAtSea())
+    dispatch(fetchAuditLogsRecent())
+  }, [dispatch])
+  const handleOpenAdd = () => {
+    setEditingBoat(null)
+    setShowModal(true)
+  const handleOpenEdit = (boat) => {
+    setEditingBoat(boat)
+    setShowModal(true)
+  const handleDelete = async (boat) => {
+    await dispatch(deleteBoat(boat.id))
+  const handleFormSubmit = async (payload) => {
+    if (editingBoat) {
+      await dispatch(updateBoat({ id: editingBoat.id, ...payload }))
+      await dispatch(createBoat(payload))
+    setShowModal(false)
+    setEditingBoat(null)
+          <button className="btn btn-primary btn-sm rounded-3 px-3 py-2 fw-medium d-flex align-items-center gap-2 shadow-sm" 
+onClick={handleOpenAdd}>
+            onClick={() => setSortBy('name')}
+            onClick={() => setSortBy('status')}
+              onClick={() => {
+            className="form-control border-0 bg-transparent shadow-none"
+        {/* 5. TABLEAU DE FLOTTE */}
+              <div className="table-responsive">
+                <table className="table align-middle table-hover mb-0">
+                                src={boat.image || 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=100&auto=format&fit=crop&q=60'}
+                              style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+                              {boat.last_updated || '11 AoÃ» 2026, 09:15'}
+                              <button className="btn btn-sm btn-icon btn-light text-secondary border-0" onClick={() => handleOpenEdit(boat)} 
+title="Modifier">
+                              <button className="btn btn-sm btn-icon btn-light text-danger border-0" onClick={() => handleDelete(boat)} 
+title="Supprimer">
+                </table>
+                  <select className="form-select form-select-sm rounded-3 w-auto" style={{ fontSize: '0.8125rem' }}>
+              <i className="bi bi-pie-chart text-primary"></i>
+      {/* MODAL CONNECTION */}
+      <BoatFormModal
+        isOpen={showModal}
+          setShowModal(false)
+          setEditingBoat(null)
+        onSubmit={handleFormSubmit}
+        initialData={editingBoat}
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\MaintenancePage.jsx ==========
+import { useState, useEffect } from 'react'
+  createMaintenance,
+  updateMaintenance,
+  deleteMaintenance,
+import api from '../../api/axiosInstance'
+  const [maintenances, setMaintenances] = useState([])
+  const [boats, setBoats] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [showModal, setShowModal] = useState(false)
+  const [editingId, setEditingId] = useState(null)
+  const [statusFilter, setStatusFilter] = useState('all')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [formData, setFormData] = useState({
+  useEffect(() => {
+    fetchData()
+  const fetchData = async () => {
+  const handleOpenModal = (m = null) => {
+      setEditingId(m.id)
+      setFormData({
+      setEditingId(null)
+      setFormData({
+    setShowModal(true)
+  const handleSubmit = async (e) => {
+        ...formData,
+        boat: Number(formData.boat),
+        cost: formData.cost ? parseFloat(formData.cost) : null,
+        end_date: formData.end_date || null,
+      if (editingId) {
+        await updateMaintenance(editingId, payload)
+        await createMaintenance(payload)
+      setShowModal(false)
+      fetchData()
+  const handleDelete = async (id) => {
+      await deleteMaintenance(id)
+      fetchData()
+    const baseStyle = { fontSize: '12px', padding: '2px 10px', minWidth: '38px' }
+  // Calculs dynamiques pour le tableau de bord KPI
+          onClick={() => handleOpenModal()}
+      {/* 3. TABLEAU DE BORD / CARTES KPI */}
+            onClick={() => setStatusFilter('all')}
+            onClick={() => setStatusFilter('planned')}
+            onClick={() => setStatusFilter('in_progress')}
+            onClick={() => setStatusFilter('done')}
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DES TABLEAUX */}
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                          onClick={() => handleOpenModal(m)}
+                          onClick={() => handleDelete(m.id)}
+              </table>
+      {/* 6. MODAL SMART PORT MANAGEMENT OVERHAUL */}
+      {showModal && (
+          className="modal d-block"
+          <div className="modal-dialog modal-dialog-centered modal-lg">
+              className="modal-content border-0 shadow-lg bg-white"
+              <div className="modal-header border-bottom px-4 py-3 bg-white d-flex align-items-center justify-content-between">
+                      className="modal-title fw-bold text-dark mb-0"
+                      {editingId
+                  onClick={() => setShowModal(false)}
+              {/* Formulaire */}
+              <form onSubmit={handleSubmit}>
+                <div className="modal-body p-4 bg-white">
+                    <label className="form-label fw-semibold small text-dark mb-1">
+                        className="form-select border-0 shadow-none py-2"
+                        value={formData.boat}
+                          setFormData({ ...formData, boat: e.target.value })
+                    <label className="form-label fw-semibold small text-dark mb-1">
+                        className="form-control border-0 shadow-none py-2"
+                        value={formData.description}
+                          setFormData({
+                            ...formData,
+                      <label className="form-label fw-semibold small text-dark mb-1">
+                          className="form-control border-0 shadow-none py-2"
+                          value={formData.start_date}
+                            setFormData({
+                              ...formData,
+                      <label className="form-label fw-semibold small text-dark mb-1">
+                          className="form-control border-0 shadow-none py-2"
+                          value={formData.end_date}
+                            setFormData({
+                              ...formData,
+                      <label className="form-label fw-semibold small text-dark mb-1">
+                          className="form-control border-0 shadow-none py-2"
+                          value={formData.cost}
+                            setFormData({ ...formData, cost: e.target.value })
+                      <label className="form-label fw-semibold small text-dark mb-1">
+                          className="form-select border-0 shadow-none py-2"
+                          value={formData.status}
+                            setFormData({
+                              ...formData,
+                <div className="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-end gap-2">
+                    onClick={() => setShowModal(false)}
+              </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\OwnerFormModal.jsx ==========
+import React, { useState, useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { createOwner, updateOwner } from '../../features/partners/partnersSlice';
+export default function OwnerFormModal({ show, onClose, editing = null }) {
+  const dispatch = useDispatch();
+  const initialFormState = {
+    address: '',
+  const [form, setForm] = useState(initialFormState);
+  useEffect(() => {
+    if (editing) {
+      setForm({
+        name: editing.name || '',
+        email: editing.email || '',
+        phone: editing.phone || '',
+        address: editing.address || '',
+        country: editing.country || '',
+        registration_number: editing.registration_number || '',
+        tax_id: editing.tax_id || '',
+        website: editing.website || '',
+        notes: editing.notes || '',
+      setForm(initialFormState);
+  }, [editing, show]);
+  const handleSubmit = async (e) => {
+      if (editing && editing.id) {
+        await dispatch(updateOwner({ id: editing.id, ...form })).unwrap();
+        await dispatch(createOwner(form)).unwrap();
+      className="modal d-block show" 
+      <div className="modal-dialog modal-lg modal-dialog-centered">
+        <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+          <div className="modal-header border-bottom border-light px-4 pt-4 pb-3 align-items-center">
+                <h5 className="modal-title fw-bold text-dark mb-0 fs-5">
+                  {editing ? 'Modifier le propriÃ©taire' : 'Nouveau propriÃ©taire'}
+                  {editing ? 'Modifiez les informations du propriÃ©taire' : 'Saisissez les informations de lâ€™armateur ou propriÃ©taire'}
+              onClick={onClose}
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body p-4">
+                  <label className="form-label fw-semibold text-dark small mb-1">
+                      className="form-control rounded-end-3 py-2"
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">Email</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.email}
+                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">TÃ©lÃ©phone</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.phone}
+                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">Pays</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.country}
+                      onChange={(e) => setForm({ ...form, country: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">NÂ° Immatriculation / Registre</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.registration_number}
+                      onChange={(e) => setForm({ ...form, registration_number: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">Identifiant Fiscal (Tax ID)</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.tax_id}
+                      onChange={(e) => setForm({ ...form, tax_id: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">Site Web</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.website}
+                      onChange={(e) => setForm({ ...form, website: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">Adresse</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.address}
+                      onChange={(e) => setForm({ ...form, address: e.target.value })}
+                  <label className="form-label fw-semibold text-dark small mb-1">Notes / Remarques</label>
+                      className="form-control rounded-end-3 py-2"
+                      value={form.notes}
+                      onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                      placeholder="Informations ou remarques complÃ©mentaires..."
+            <div className="modal-footer border-top border-light p-3 px-4 d-flex justify-content-end gap-2 bg-light bg-opacity-25">
+                onClick={onClose}
+                {editing ? 'Enregistrer' : 'CrÃ©er'}
+          </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\PartnersManagementPage.jsx ==========
+import React, { useEffect, useState, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+  fetchOwners,
+  deleteOwner,
+  fetchShippingCompanies,
+  deleteShippingCompany,
+import OwnerFormModal from './OwnerFormModal';
+import ShippingCompanyFormModal from './ShippingCompanyFormModal.jsx';
+  const dispatch = useDispatch();
+  const [activeTab, setActiveTab] = useState('owners'); // 'owners' ou 'shipping'
+  const [searchTerm, setSearchTerm] = useState('');
+  // Modales states
+  const [showOwnerModal, setShowOwnerModal] = useState(false);
+  const [editingOwner, setEditingOwner] = useState(null);
+  const [showShippingModal, setShowShippingModal] = useState(false);
+  const [editingShipping, setEditingShipping] = useState(null);
+  useEffect(() => {
+    dispatch(fetchOwners());
+    dispatch(fetchShippingCompanies());
+  }, [dispatch]);
+  // Handlers PropriÃ©taires
+  const handleEditOwner = (owner) => {
+    setEditingOwner(owner);
+    setShowOwnerModal(true);
+  const handleDeleteOwner = async (owner) => {
+      await dispatch(deleteOwner(owner.id));
+  // Handlers Compagnies Maritimes
+  const handleEditShipping = (sc) => {
+    setEditingShipping(sc);
+    setShowShippingModal(true);
+  const handleDeleteShipping = async (sc) => {
+      await dispatch(deleteShippingCompany(sc.id));
+        o.address?.toLowerCase().includes(term) ||
+              onClick={() => {
+                setEditingOwner(null);
+                setShowOwnerModal(true);
+              onClick={() => {
+                setEditingShipping(null);
+                setShowShippingModal(true);
+      {/* 3. TABLEAU DE BORD / CARTES KPI (KPI DASHBOARD) */}
+            onClick={() => setActiveTab('owners')}
+            onClick={() => setActiveTab('shipping')}
+              className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DES TABLEAUX */}
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                  {/* TABLEAU PROPRIÃ‰TAIRES */}
+                            {owner.address || 'â€”'}
+                                onClick={() => handleEditOwner(owner)}
+                                onClick={() => handleDeleteOwner(owner)}
+                  {/* TABLEAU COMPAGNIES MARITIMES */}
+                                  padding: '2px 10px',
+                                  onClick={() => handleEditShipping(sc)}
+                                  onClick={() => handleDeleteShipping(sc)}
+              </table>
+          {/* Pied du tableau */}
+      {/* Modales */}
+      <OwnerFormModal
+        show={showOwnerModal}
+        onClose={() => setShowOwnerModal(false)}
+        editing={editingOwner}
+      <ShippingCompanyFormModal
+        show={showShippingModal}
+        onClose={() => setShowShippingModal(false)}
+        editing={editingShipping}
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\PortDetailPage.jsx ==========
+import { useEffect, useState, useCallback } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useParams, useNavigate } from 'react-router-dom'
+  fetchPortInfrastructure,
+  createBerthSlot,
+  updateBerthSlot,
+  deleteBerthSlot,
+  createDock,
+  deleteDock,
+import { fetchBoats } from '../../features/fleet/fleetSlice'
+import { fetchVoyages, createReservation } from '../../features/operations/operationsSlice'
+const SLOT_MODAL_DEFAULTS = {
+const DOCK_MODAL_DEFAULTS = {
+/* â”€â”€ Reservation Modal 
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+function ReservationModal({ show, onClose, onSubmit, slot, loading }) {
+  const [form, setForm] = useState({
+  const [validationMsg, setValidationMsg] = useState('')
+  useEffect(() => {
+      setForm({ boat: '', voyage: '', start_time: '', end_time: '' })
+  const selectedBoat = boats.find((b) => String(b.id) === String(form.boat))
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [name]: value }))
+  const handleSubmit = (e) => {
+    onSubmit({
+      boat: Number(form.boat),
+      voyage: Number(form.voyage),
+      start_time: form.start_time,
+      end_time: form.end_time,
+      reservation_date: form.start_time.split('T')[0],
+    <div className="modal d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }} onClick={onClose}>
+      <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-content">
+          <div className="modal-header">
+            <h5 className="modal-title">
+            <button type="button" className="btn-close" onClick={onClose}></button>
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body">
+                <label className="form-label">Bateau <span className="text-danger">*</span></label>
+                  className="form-select"
+                  value={form.boat}
+                  onChange={handleChange}
+                <label className="form-label">Voyage <span className="text-danger">*</span></label>
+                  className="form-select"
+                  value={form.voyage}
+                  onChange={handleChange}
+                <label className="form-label">Date/Heure de dÃ©but <span className="text-danger">*</span></label>
+                  className="form-control"
+                  value={form.start_time}
+                  onChange={handleChange}
+                <label className="form-label">Date/Heure de fin <span className="text-danger">*</span></label>
+                  className="form-control"
+                  value={form.end_time}
+                  onChange={handleChange}
+            <div className="modal-footer">
+              <button type="button" className="btn btn-secondary" onClick={onClose}>Annuler</button>
+          </form>
+/* â”€â”€ BerthSlot Modal 
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+function BerthSlotModal({ show, onClose, onSubmit, editingSlot, loading }) {
+  const [form, setForm] = useState(SLOT_MODAL_DEFAULTS)
+  useEffect(() => {
+    if (editingSlot) {
+      setForm({
+        label: editingSlot.label || '',
+        order: editingSlot.order ?? 0,
+        max_length: editingSlot.max_length ?? '',
+        max_width: editingSlot.max_width ?? '',
+        max_draft: editingSlot.max_draft ?? '',
+      setForm(SLOT_MODAL_DEFAULTS)
+  }, [editingSlot, show])
+  const handleChange = (e) => {
+    setForm((prev) => ({ ...prev, [name]: value }))
+  const handleSubmit = (e) => {
+    onSubmit({
+      ...form,
+      order: Number(form.order),
+      max_length: Number(form.max_length),
+      max_width: Number(form.max_width),
+      max_draft: Number(form.max_draft),
+    <div className="modal d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }} onClick={onClose}>
+      <div className="modal-dialog modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-content">
+          <div className="modal-header">
+            <h5 className="modal-title">
+              <i className={`bi ${editingSlot ? 'bi-pencil-square' : 'bi-plus-square'} me-2`}></i>
+              {editingSlot ? 'Modifier le crÃ©neau' : 'Nouveau crÃ©neau'}
+            <button type="button" className="btn-close" onClick={onClose}></button>
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body">
+                <label className="form-label">Label <span className="text-danger">*</span></label>
+                  className="form-control"
+                  value={form.label}
+                  onChange={handleChange}
+                  <label className="form-label">Ordre</label>
+                    className="form-control"
+                    value={form.order}
+                    onChange={handleChange}
+                  <label className="form-label">Longueur max (m) <span className="text-danger">*</span></label>
+                    className="form-control"
+                    value={form.max_length}
+                    onChange={handleChange}
+                  <label className="form-label">Largeur max (m) <span className="text-danger">*</span></label>
+                    className="form-control"
+                    value={form.max_width}
+                    onChange={handleChange}
+                  <label className="form-label">Tirant d'eau max (m) <span className="text-danger">*</span></label>
+                    className="form-control"
+                    value={form.max_draft}
+                    onChange={handleChange}
+            <div className="modal-footer">
+              <button type="button" className="btn btn-secondary" onClick={onClose}>Annuler</button>
+                {loading ? 'Enregistrementâ€¦' : editingSlot ? 'Enregistrer' : 'CrÃ©er'}
+          </form>
+/* â”€â”€ Dock Modal 
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ 
+*/
+function DockModal({ show, onClose, onSubmit, editingDock, loading }) {
+  const [form, setForm] = useState(DOCK_MODAL_DEFAULTS)
+  useEffect(() => {
+    if (editingDock) {
+      setForm({
+        number: editingDock.number || '',
+        capacity: editingDock.capacity ?? 0,
+        status: editingDock.status || 'available',
+      setForm(DOCK_MODAL_DEFAULTS)
+  }, [editingDock, show])
+  const handleChange = (e) => {
+    setForm((p) => ({ ...p, [name]: value }))
+  const handleSubmit = (e) => {
+    onSubmit({ ...form, capacity: Number(form.capacity) })
+    <div className="modal d-block" style={{ backgroundColor: 'rgba(0,0,0,0.4)' }} onClick={onClose}>
+      <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: '540px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+          <div className="modal-header border-bottom px-4 py-3 d-flex align-items-center justify-content-between bg-white">
+                <i className={`bi ${editingDock ? 'bi-pencil-square' : 'bi-plus-lg'} fs-5`}></i>
+              <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.35rem' }}>
+                {editingDock ? 'Modifier le quai' : 'Nouveau quai'}
+            <button type="button" className="btn-close shadow-none" onClick={onClose}></button>
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body px-4 py-4 bg-white">
+                <label className="form-label fw-semibold text-dark mb-2" style={{ fontSize: '0.95rem' }}>
+                    className="form-control border-0 shadow-none ps-2 py-2 text-dark"
+                    value={form.number}
+                    onChange={handleChange}
+                <label className="form-label fw-semibold text-dark mb-2" style={{ fontSize: '0.95rem' }}>
+                    className="form-control border-0 shadow-none ps-2 py-2 text-dark"
+                    value={form.capacity}
+                    onChange={handleChange}
+                <div className="form-text text-muted mt-2 ms-1" style={{ fontSize: '0.825rem' }}>
+                <label className="form-label fw-semibold text-dark mb-2" style={{ fontSize: '0.95rem' }}>
+                    className="form-select border-0 shadow-none ps-2 py-2 text-dark bg-white"
+                    value={form.status}
+                    onChange={handleChange}
+                <div className="form-text text-muted mt-2 ms-1" style={{ fontSize: '0.825rem' }}>
+            <div className="modal-footer border-top px-4 py-3 d-flex justify-content-end gap-2 bg-white">
+                onClick={onClose}
+                {loading ? 'Enregistrementâ€¦' : editingDock ? 'Enregistrer' : 'CrÃ©er'}
+          </form>
+function DockSection({ dock, index, onAddSlot, onEditSlot, onDeleteSlot, onReserveSlot, onDeleteDock }) {
+          <button className="btn btn-outline-primary btn-sm rounded-pill px-3" onClick={() => onAddSlot(dock)}>
+          <button className="btn btn-outline-danger btn-sm rounded-pill px-3" onClick={() => onDeleteDock && onDeleteDock(dock)}>
+            onEdit={onEditSlot}
+            onDelete={onDeleteSlot}
+  const navigate = useNavigate()
+  const dispatch = useDispatch()
+  const [modalOpen, setModalOpen] = useState(false)
+  const [editingSlot, setEditingSlot] = useState(null)
+  const [activeDockId, setActiveDockId] = useState(null)
+  const [resModalOpen, setResModalOpen] = useState(false)
+  const [selectedSlot, setSelectedSlot] = useState(null)
+  const [dockModalOpen, setDockModalOpen] = useState(false)
+  const [editingDock, setEditingDock] = useState(null)
+  const [filterStatus, setFilterStatus] = useState('all')
+  const [searchTerm, setSearchTerm] = useState('')
+    dispatch(clearInfrastructure())
+    dispatch(fetchPortInfrastructure(id))
+  }, [dispatch, id])
+  useEffect(() => {
+    dispatch(fetchBoats())
+    dispatch(fetchVoyages())
+  }, [loadInfrastructure, dispatch])
+  /* Dock Handlers */
+  const openAddDockModal = () => {
+    setEditingDock(null)
+    setDockModalOpen(true)
+  const handleCloseDockModal = () => {
+    setDockModalOpen(false)
+    setEditingDock(null)
+  const handleSubmitDock = async (formData) => {
+      await dispatch(createDock({ ...formData, port: Number(id) })).unwrap()
+      handleCloseDockModal()
+  const handleDeleteDock = (dock) => {
+    dispatch(deleteDock(dock.id)).unwrap().then(() => loadInfrastructure()).catch(() => {})
+  /* Slot Handlers */
+  const openAddModal = (dock) => {
+    setEditingSlot(null)
+    setModalOpen(true)
+  const openEditModal = (slot) => {
+    setEditingSlot(slot)
+    setModalOpen(true)
+  const handleCloseModal = () => {
+    setModalOpen(false)
+    setEditingSlot(null)
+  const handleSubmitSlot = async (formData) => {
+    const payload = { ...formData, dock: activeDockId, status: 'free' }
+      if (editingSlot) {
+        await dispatch(updateBerthSlot({ id: editingSlot.id, ...payload })).unwrap()
+        await dispatch(createBerthSlot(payload)).unwrap()
+      handleCloseModal()
+  const handleDeleteSlot = (slot) => {
+    dispatch(deleteBerthSlot(slot.id)).unwrap().then(() => loadInfrastructure()).catch(() => {})
+  /* Reservation Handlers */
+  const openReservationModal = (slot) => {
+    setResModalOpen(true)
+  const handleCloseResModal = () => {
+    setResModalOpen(false)
+  const handleSubmitReservation = async (formData) => {
+      await dispatch(createReservation(formData)).unwrap()
+      handleCloseResModal()
+        <button className="btn btn-outline-danger btn-sm ms-auto" onClick={loadInfrastructure}>
+              onClick={() => navigate('/employee/ports')}
+        <button className="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onClick={openAddDockModal}>
+      {/* â”€â”€ 3. TABLEAU DE BORD / CARTES KPI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+                <i className="bi bi-wrench-adjustable fs-5"></i>
+            onClick={() => setFilterStatus('all')}
+            onClick={() => setFilterStatus('available')}
+            onClick={() => setFilterStatus('occupied')}
+            onClick={() => setFilterStatus('maintenance')}
+            className="form-control border-0 bg-transparent shadow-none"
+            onAddSlot={openAddModal}
+            onEditSlot={openEditModal}
+            onDeleteSlot={handleDeleteSlot}
+            onDeleteDock={handleDeleteDock}
+            onReserveSlot={openReservationModal}
+      {/* Modals */}
+      <BerthSlotModal
+        show={modalOpen}
+        onClose={handleCloseModal}
+        onSubmit={handleSubmitSlot}
+        editingSlot={editingSlot}
+      <DockModal
+        show={dockModalOpen}
+        onClose={handleCloseDockModal}
+        onSubmit={handleSubmitDock}
+        editingDock={editingDock}
+      <ReservationModal
+        show={resModalOpen}
+        onClose={handleCloseResModal}
+        onSubmit={handleSubmitReservation}
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\PortsPage.jsx ==========
+import React, { useState, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchPorts, createPort } from '../../features/companies/portsSlice';
+const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1542137722-e420b92d6e07?auto=format&fit=crop&w=600&q=80';
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('All');
+  const [sortBy, setSortBy] = useState('name-asc');
+  const [viewMode, setViewMode] = useState('grid');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newPort, setNewPort] = useState({ name: '', country: '', imageFile: null });
+  const [imagePreview, setImagePreview] = useState(null);
+  useEffect(() => {
+    dispatch(fetchPorts());
+  }, [dispatch]);
+  const handlePortClick = (portId) => {
+    navigate(`/employee/ports/${portId}`);
+  const handleImageChange = (e) => {
+    setImagePreview(URL.createObjectURL(file));
+  const handleAddPortSubmit = async (e) => {
+    const formData = new FormData();
+    formData.append('name', newPort.name);
+    formData.append('country', newPort.country);
+      formData.append('image', newPort.imageFile);
+      await dispatch(createPort(formData)).unwrap();
+      setShowAddModal(false);
+      dispatch(fetchPorts());
+          <button className="btn btn-outline-danger btn-sm ms-auto" onClick={() => dispatch(fetchPorts())}>
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+          transform: translateY(-2px);
+          onClick={() => setShowAddModal(true)}
+            className="form-control border-0 bg-transparent shadow-none"
+            className="form-select form-select-sm bg-white border shadow-sm rounded-3 text-secondary"
+            className="form-select form-select-sm bg-white border shadow-sm rounded-3 text-secondary"
+              onClick={() => setViewMode('grid')}
+              onClick={() => setViewMode('list')}
+                  onClick={() => handlePortClick(port.id || port._id)}
+                          padding: '4px 12px',
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                      onClick={() => handlePortClick(port.id || port._id)}
+                          style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+              </table>
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+              onClick={() => setCurrentPage(page)}
+            onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+      {/* MODAL AJOUT PORT */}
+      {showAddModal && (
+          className="modal fade show d-block"
+          <div className="modal-dialog modal-dialog-centered" style={{ maxWidth: '580px' }}>
+              className="modal-content border-0 shadow-lg p-4 position-relative bg-white"
+                onClick={() => setShowAddModal(false)}
+                    Remplissez les informations pour enregistrer un nouveau port.
+              <form onSubmit={handleAddPortSubmit}>
+                    <label className="form-label fw-bold text-dark d-flex align-items-center gap-2 mb-2" style={{ fontSize: '0.9rem' }}>
+                      className="form-control rounded-3 py-2 px-3"
+                    <label className="form-label fw-bold text-dark d-flex align-items-center gap-2 mb-2" style={{ fontSize: '0.9rem' }}>
+                      className="form-select rounded-3 py-2 px-3"
+                    <label className="form-label fw-bold text-dark d-flex align-items-center gap-2 mb-2" style={{ fontSize: '0.9rem' }}>
+                          className="form-control form-control-sm border-0 bg-transparent p-0 shadow-none"
+                          onChange={handleImageChange}
+                          Formats acceptÃ©s : JPG, PNG, WebP (max. 5 Mo)
+                    onClick={() => setShowAddModal(false)}
+              </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\ProductFormModal.jsx ==========
+import React, { useState, useEffect } from 'react'
+import { useDispatch } from 'react-redux'
+import { createProduct, updateProduct } from '../../features/cargo/cargoSlice'
+const emptyProductForm = {
+export default function ProductFormModal({ show, onClose, productToEdit }) {
+  const dispatch = useDispatch()
+  const [form, setForm] = useState(emptyProductForm)
+  useEffect(() => {
+    if (productToEdit) {
+      setForm({
+        name: productToEdit.name ?? '',
+        description: productToEdit.description ?? '',
+        weight: productToEdit.weight ?? '',
+        quantity: productToEdit.quantity ?? '',
+        type: productToEdit.type ?? '',
+        unit: productToEdit.unit ?? 'kg',
+      setForm(emptyProductForm)
+  }, [productToEdit, show])
+  const handleChange = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }))
+  const handleSubmit = async (e) => {
+      ...form,
+      weight: form.weight ? parseFloat(form.weight) : null,
+      quantity: form.quantity ? parseInt(form.quantity, 10) : null,
+    if (productToEdit) {
+      await dispatch(updateProduct({ id: productToEdit.id, ...payload }))
+      await dispatch(createProduct(payload))
+      className="modal show d-block fade show"
+      <div className="modal-dialog modal-dialog-centered">
+        <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+          <div className="modal-header border-bottom px-4 py-3 bg-white align-items-center">
+                <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.125rem', letterSpacing: '-0.01em' }}>
+                  {productToEdit ? 'Modifier le Produit' : 'Nouveau Produit'}
+                  {productToEdit
+                    ? 'Mettre Ã  jour les informations enregistrÃ©es pour ce produit'
+              onClick={onClose}
+          {/* Form */}
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body p-4 bg-white">
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.name}
+                      onChange={handleChange('name')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.type}
+                      onChange={handleChange('type')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.unit}
+                      onChange={handleChange('unit')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.quantity}
+                      onChange={handleChange('quantity')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.weight}
+                      onChange={handleChange('weight')}
+                  <label className="form-label text-secondary fw-semibold small mb-1">
+                      className="form-control border-start-0 rounded-end-3 py-2 text-dark"
+                      value={form.description}
+                      onChange={handleChange('description')}
+            <div className="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-end gap-2">
+                onClick={onClose}
+                <span>{productToEdit ? 'Enregistrer' : 'CrÃ©er'}</span>
+          </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\ProductPage.jsx ==========
+import React, { useState, useEffect, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchProducts, deleteProduct } from '../../features/cargo/cargoSlice'
+import ProductFormModal from './ProductFormModal'
+  const dispatch = useDispatch()
+  const [search, setSearch] = useState('')
+  const [typeFilter, setTypeFilter] = useState('all')
+  const [showModal, setShowModal] = useState(false)
+  const [editingProduct, setEditingProduct] = useState(null)
+  useEffect(() => {
+    dispatch(fetchProducts())
+  }, [dispatch])
+  const handleOpenCreate = () => {
+    setEditingProduct(null)
+    setShowModal(true)
+  const handleOpenEdit = (prod) => {
+    setEditingProduct(prod)
+    setShowModal(true)
+  const handleDelete = (prod) => {
+      dispatch(deleteProduct(prod.id))
+            onClick={handleOpenCreate}
+      {/* 3. TABLEAU DE BORD / CARTES KPI (KPI DASHBOARD) */}
+            onClick={() => setTypeFilter('all')}
+              onClick={() => setTypeFilter(type)}
+              className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DES TABLEAUX */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                            padding: '2px 10px',
+                            onClick={() => handleOpenEdit(p)}
+                            onClick={() => handleDelete(p)}
+            </table>
+          {/* Pied du tableau */}
+      {/* Modal Formulaire */}
+      <ProductFormModal
+        show={showModal}
+        productToEdit={editingProduct}
+          setShowModal(false)
+          setEditingProduct(null)
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\ReservationsPage.jsx ==========
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import axiosInstance from '../../api/axiosInstance'
+  fetchReservations, createReservation, updateReservation, deleteReservation
+const emptyForm = {
+  const dispatch = useDispatch()
+  const [boats, setBoats] = useState([])
+  const [docks, setDocks] = useState([])
+  const [voyages, setVoyages] = useState([])
+  const [form, setForm] = useState(emptyForm)
+  const [editingId, setEditingId] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  useEffect(() => {
+    dispatch(fetchReservations())
+      axiosInstance.get('/api/fleet/boats/'),
+      axiosInstance.get('/api/operations/docks/'),
+      axiosInstance.get('/api/operations/voyages/'),
+  }, [dispatch])
+  const openCreate = () => {
+    setEditingId(null)
+    setForm({
+      ...emptyForm,
+    setShowModal(true)
+  const handleEdit = (reservation) => {
+    setEditingId(reservation.id)
+    setForm({
+    setShowModal(true)
+  const handleEventClick = (info) => {
+    if (r) handleEdit(r)
+  const handleSubmit = async (event) => {
+    if (editingId) {
+      await dispatch(updateReservation({ id: editingId, ...form }))
+      await dispatch(createReservation(form))
+    setShowModal(false)
+    setForm(emptyForm)
+    setEditingId(null)
+  const handleDelete = () => {
+    if (!editingId) return
+    dispatch(deleteReservation(editingId))
+    setShowModal(false)
+    setForm(emptyForm)
+    setEditingId(null)
+        <button className="btn btn-primary" onClick={openCreate}>
+      {/* Modal */}
+      {showModal && (
+        <div className="modal d-block" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+          <div className="modal-dialog modal-lg modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h5 className="modal-title">{editingId ? 'Modifier la rÃ©servation' : 'Nouvelle rÃ©servation'}</h5>
+                <button type="button" className="btn-close" onClick={() => setShowModal(false)}></button>
+              <form onSubmit={handleSubmit}>
+                <div className="modal-body">
+                      <label className="form-label">Navire</label>
+                      <select className="form-select" value={form.boat} onChange={(e) => setForm({ ...form, boat: e.target.value })} required>
+                      <label className="form-label">Quai</label>
+                      <select className="form-select" value={form.dock} onChange={(e) => setForm({ ...form, dock: e.target.value })} required>
+                      <label className="form-label">Voyage</label>
+                      <select className="form-select" value={form.voyage} onChange={(e) => setForm({ ...form, voyage: e.target.value })} required>
+                      <label className="form-label">Date de rÃ©servation</label>
+                      <input type="date" className="form-control" value={form.reservation_date} onChange={(e) => setForm({ ...form, 
+reservation_date: e.target.value })} required />
+                      <label className="form-label">DÃ©but</label>
+                      <input type="datetime-local" className="form-control" value={form.start_time} onChange={(e) => setForm({ ...form, 
+start_time: e.target.value })} required />
+                      <label className="form-label">Fin</label>
+                      <input type="datetime-local" className="form-control" value={form.end_time} onChange={(e) => setForm({ ...form, end_time: 
+e.target.value })} required />
+                    <label className="form-label">Statut</label>
+                    <select className="form-select" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+                <div className="modal-footer">
+                  <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>Annuler</button>
+                  {editingId && (
+                    <button type="button" className="btn btn-danger me-auto" onClick={handleDelete}>
+                  <button type="submit" className="btn btn-primary">{editingId ? 'Enregistrer' : 'CrÃ©er'}</button>
+              </form>
+        eventClick={handleEventClick}
+          setEditingId(null)
+          setForm({
+            ...emptyForm,
+          setShowModal(true)
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\ShippingCompanyFormModal.jsx.jsx ==========
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { createShippingCompany, updateShippingCompany } from '../../features/partners/partnersSlice';
+import { fetchBoats } from '../../features/fleet/fleetSlice';
+export default function ShippingCompanyFormModal({ show, onClose, editing = null }) {
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const initialFormState = {
+    address: '',
+  const [form, setForm] = useState(initialFormState);
+  useEffect(() => {
+    if (editing) {
+      setForm({
+        name: editing.name || '',
+        country: editing.country || '',
+        contact: editing.contact || '',
+        address: editing.address || '',
+        email: editing.email || '',
+        website: editing.website || '',
+        imo_company_number: editing.imo_company_number || '',
+        doc_holder: editing.doc_holder || '',
+        pi_club: editing.pi_club || '',
+        boat_ids: (editing.boats || []).map((b) => b.id) || [],
+      setForm(initialFormState);
+  }, [show, editing]);
+  useEffect(() => {
+      dispatch(fetchBoats());
+  }, [show, dispatch]);
+  const handleBoatToggle = (boatId) => {
+    setForm((prev) => ({
+  const handleSubmit = async (e) => {
+      if (editing && editing.id) {
+        await dispatch(updateShippingCompany({ id: editing.id, ...form })).unwrap();
+        await dispatch(createShippingCompany(form)).unwrap();
+        err?.detail || "Erreur lors de l'enregistrement. VÃ©rifiez vos informations."
+      className="modal d-block show" 
+      <div className="modal-dialog modal-lg modal-dialog-centered">
+        <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+          <div className="modal-header border-bottom border-light px-4 pt-4 pb-3 align-items-center">
+                <h5 className="modal-title fw-bold text-dark mb-0 fs-5">
+                  {editing ? 'Modifier la compagnie maritime' : 'Nouvelle compagnie maritime'}
+                  {editing ? 'Mettez Ã  jour les dÃ©tails de la compagnie' : 'Renseignez les dÃ©tails pour ajouter une nouvelle compagnie'}
+              onClick={onClose} 
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body p-4">
+                  <label className="form-label fw-semibold text-dark small mb-1">
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.name} 
+                      onChange={(e) => setForm({ ...form, name: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Email</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.email} 
+                      onChange={(e) => setForm({ ...form, email: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Pays</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.country} 
+                      onChange={(e) => setForm({ ...form, country: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Contact / TÃ©lÃ©phone</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.contact} 
+                      onChange={(e) => setForm({ ...form, contact: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">NumÃ©ro IMO Compagnie</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.imo_company_number} 
+                      onChange={(e) => setForm({ ...form, imo_company_number: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Club P&I (Assurance)</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.pi_club} 
+                      onChange={(e) => setForm({ ...form, pi_club: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">DÃ©tenteur DOC (ISM)</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.doc_holder} 
+                      onChange={(e) => setForm({ ...form, doc_holder: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Site Web</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.website} 
+                      onChange={(e) => setForm({ ...form, website: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Adresse</label>
+                      className="form-control rounded-end-3 py-2" 
+                      value={form.address} 
+                      onChange={(e) => setForm({ ...form, address: e.target.value })} 
+                  <label className="form-label fw-semibold text-dark small mb-1">Navires associÃ©s</label>
+                            <div className="form-check d-flex align-items-center gap-2 m-0 p-1 rounded hover-bg">
+                                className="form-check-input mt-0"
+                                checked={form.boat_ids.includes(boat.id)}
+                                onChange={() => handleBoatToggle(boat.id)}
+                              <label className="form-check-label small text-dark cursor-pointer text-truncate" htmlFor={`boat-${boat.id}`}>
+            <div className="modal-footer border-top border-light p-3 px-4 d-flex justify-content-end gap-2 bg-light bg-opacity-25">
+                onClick={onClose} 
+                {loading ? 'Enregistrement...' : (editing ? 'Mettre Ã  jour' : 'CrÃ©er la compagnie')}
+          </form>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\TrackingPage.jsx ==========
+import React, { useState, useEffect, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchBoatsAtSea } from '../../features/fleet/fleetSlice'
+  const dispatch = useDispatch()
+  const [search, setSearch] = useState('')
+  const [filterStatus, setFilterStatus] = useState('all')
+  useEffect(() => {
+    dispatch(fetchBoatsAtSea())
+    const interval = setInterval(() => dispatch(fetchBoatsAtSea()), 60000)
+  }, [dispatch])
+  useEffect(() => {
+      if (data.type === 'position_update') {
+        dispatch(receiveLivePosition(data))
+        if (typeof removeBoatFromTracking === 'function') {
+          dispatch(removeBoatFromTracking(data.boat_id))
+  }, [dispatch])
+      {/* 3. TABLEAU DE BORD / CARTES KPI (KPI DASHBOARD) */}
+            onClick={() => setFilterStatus('all')}
+            onClick={() => setFilterStatus('in_transit')}
+              onClick={() => {
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DU TABLEAU DES POSITIONS */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                            style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+            </table>
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\VoyageModal.jsx ==========
+import { useState, useEffect, useRef } from 'react'
+const emptyForm = {
+export default function VoyageModal({
+  onSubmit,
+  const [formData, setFormData] = useState(emptyForm)
+  const [errors, setErrors] = useState({})
+  useEffect(() => {
+      setFormData({
+      setFormData(emptyForm)
+  const handleChange = (name, value) => {
+    setFormData((prev) => ({ ...prev, [name]: value }))
+    if (!formData.voyage_number.trim()) newErrors.voyage_number = 'Ce champ est obligatoire'
+    if (!formData.boat) newErrors.boat = 'Veuillez sÃ©lectionner un navire'
+    if (!formData.departure_port) newErrors.departure_port = 'Le port de dÃ©part est requis'
+    if (!formData.destination_port) newErrors.destination_port = 'Le port de destination est requis'
+    if (!formData.departure_date) newErrors.departure_date = 'La date de dÃ©part est requise'
+  const handleSubmit = (e) => {
+      ...formData,
+      boat: formData.boat ? parseInt(formData.boat, 10) : null,
+      agency: formData.agency ? parseInt(formData.agency, 10) : null,
+      shipping_company: formData.shipping_company ? parseInt(formData.shipping_company, 10) : null,
+      departure_port: formData.departure_port ? parseInt(formData.departure_port, 10) : null,
+      destination_port: formData.destination_port ? parseInt(formData.destination_port, 10) : null,
+      arrival_date: formData.arrival_date || null,
+    onSubmit(payload)
+    <div className="sp-modal-overlay">
+      <div className="sp-modal-card">
+        <div className="sp-modal-header">
+          <button type="button" className="sp-close-btn" onClick={onClose} aria-label="Fermer">
+        {/* FORM BODY */}
+        <form onSubmit={handleSubmit} noValidate className="sp-modal-form">
+          <div className="sp-modal-body">
+            <div className="sp-form-grid">
+                    value={formData.voyage_number}
+                    onChange={(e) => handleChange('voyage_number', e.target.value)}
+                  value={formData.boat}
+                  onChange={(val) => handleChange('boat', val)}
+                  value={formData.agency}
+                  onChange={(val) => handleChange('agency', val)}
+                  value={formData.status}
+                  onChange={(val) => handleChange('status', val)}
+                  value={formData.departure_port}
+                  onChange={(val) => handleChange('departure_port', val)}
+                  value={formData.destination_port}
+                  onChange={(val) => handleChange('destination_port', val)}
+                    value={formData.departure_date}
+                    onChange={(e) => handleChange('departure_date', e.target.value)}
+                    value={formData.arrival_date}
+                    onChange={(e) => handleChange('arrival_date', e.target.value)}
+          <div className="sp-modal-footer">
+            <button type="button" className="sp-btn sp-btn-secondary" onClick={onClose}>
+        </form>
+        .sp-modal-overlay {
+          padding: 20px;
+        .sp-modal-card {
+          animation: spModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        @keyframes spModalIn {
+          from { opacity: 0; transform: translateY(8px) scale(0.99); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        .sp-modal-header {
+          padding: 20px 28px;
+          padding: 8px;
+        .sp-modal-form {
+        .sp-modal-body {
+          padding: 28px;
+        .sp-form-grid {
+          .sp-form-grid { grid-template-columns: 1fr; }
+          padding: 0 14px;
+          padding: 0 14px;
+          transition: transform 0.2s ease;
+          transform: rotate(180deg);
+          padding: 8px;
+          padding: 0 10px;
+          padding: 4px 0;
+          padding: 0 14px;
+          padding: 4px 10px;
+        .sp-modal-footer {
+          padding: 16px 28px;
+          padding: 0 20px;
+  const [isOpen, setIsOpen] = useState(false)
+  const [search, setSearch] = useState('')
+  useEffect(() => {
+    function handleClickOutside(e) {
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+        <div className="sp-select-trigger" onClick={() => setIsOpen(!isOpen)}>
+                  onClick={() => {
+  const [isOpen, setIsOpen] = useState(false)
+  useEffect(() => {
+    function handleClickOutside(e) {
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+        <div className="sp-select-trigger" onClick={() => setIsOpen(!isOpen)}>
+                onClick={() => {
+
+========== C:\Users\naimd\port-management\frontend\src\employee\pages\VoyagesPage.jsx ==========
+import { useState, useEffect, useMemo } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchVoyages, createVoyage, updateVoyage, clearOperationsError } from '../../features/operations/operationsSlice'
+import { fetchBoats } from '../../features/fleet/fleetSlice'
+import { fetchAgencies } from '../../features/companies/companiesSlice'
+import { fetchPorts } from '../../features/companies/portsSlice'
+import VoyageModal from './VoyageModal'
+  const dispatch = useDispatch()
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [selectedVoyage, setSelectedVoyage] = useState(null)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedBoat, setSelectedBoat] = useState('')
+  const [selectedAgency, setSelectedAgency] = useState('')
+  const [selectedStatus, setSelectedStatus] = useState('')
+  useEffect(() => {
+    dispatch(clearOperationsError())
+    dispatch(fetchVoyages())
+    dispatch(fetchBoats())
+    dispatch(fetchAgencies())
+    dispatch(fetchPorts())
+  }, [dispatch])
+  const handleCreateNew = () => {
+    setIsModalOpen(true)
+  const handleEdit = (voyage) => {
+    setIsModalOpen(true)
+  const handleSubmitForm = async (formData) => {
+      ...formData,
+      boat: formData.boat || null,
+      agency: formData.agency || null,
+      departure_port: formData.departure_port || null,
+      destination_port: formData.destination_port || null,
+        await dispatch(updateVoyage({ id: selectedVoyage.id, ...cleanedData })).unwrap()
+        await dispatch(createVoyage(cleanedData)).unwrap()
+      setIsModalOpen(false)
+  const formatDate = (dateStr) => {
+        <button className="btn btn-primary btn-sm rounded-3 px-3 py-2 fw-medium d-flex align-items-center gap-2" onClick={handleCreateNew}>
+          <button className="btn btn-sm btn-outline-danger ms-auto" onClick={() => dispatch(clearOperationsError())}>
+      {/* 3. TABLEAU DE BORD / CARTES KPI (KPI DASHBOARD) */}
+            onClick={() => setSelectedStatus('')}
+            onClick={() => setSelectedStatus('in_progress')}
+            onClick={() => setSelectedStatus('planned')}
+            onClick={() => setSelectedStatus('completed')}
+            className="form-select form-select-sm bg-white rounded-3 border shadow-sm text-secondary"
+            className="form-select form-select-sm bg-white rounded-3 border shadow-sm text-secondary"
+              onClick={() => {
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DES TABLEAUX */}
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                            {formatDate(v.departure_date)}
+                              style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+                              <button className="btn btn-sm btn-icon btn-light text-secondary border-0" onClick={() => handleEdit(v)} 
+title="Modifier">
+              </table>
+          <select className="form-select form-select-sm rounded-3 w-auto" style={{ fontSize: '0.8125rem' }}>
+      {/* MODAL */}
+      <VoyageModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSubmit={handleSubmitForm}
+
+========== C:\Users\naimd\port-management\frontend\src\admin\api\cargoApi.js ==========
+import axiosInstance from '../../api/axiosInstance';
+  const { data } = await axiosInstance.get('/api/cargo/products/');
+export const createProduct = async (productData) => {
+  const { data } = await axiosInstance.post('/api/cargo/products/', productData);
+export const updateProduct = async (id, productData) => {
+  const { data } = await axiosInstance.patch(`/api/cargo/products/${id}/`, productData);
+export const deleteProduct = async (id) => {
+  await axiosInstance.delete(`/api/cargo/products/${id}/`);
+  const { data } = await axiosInstance.get('/api/cargo/cargos/');
+export const createCargo = async (cargoData) => {
+  const { data } = await axiosInstance.post('/api/cargo/cargos/', payload);
+export const updateCargo = async (id, cargoData) => {
+  const { data } = await axiosInstance.patch(`/api/cargo/cargos/${id}/`, payload);
+export const deleteCargo = async (id) => {
+  await axiosInstance.delete(`/api/cargo/cargos/${id}/`);
+  const { data } = await axiosInstance.get('/api/cargo/containers/');
+export const createContainer = async (containerData) => {
+  const { data } = await axiosInstance.post('/api/cargo/containers/', containerData);
+export const updateContainer = async (id, containerData) => {
+  const { data } = await axiosInstance.patch(`/api/cargo/containers/${id}/`, containerData);
+export const deleteContainer = async (id) => {
+  await axiosInstance.delete(`/api/cargo/containers/${id}/`);
+
+========== C:\Users\naimd\port-management\frontend\src\admin\api\clientsApi.js ==========
+import axiosInstance from '../../api/axiosInstance';
+  const { data } = await axiosInstance.get('/api/clients/clients/');
+export const createClient = async (clientData) => {
+  const { data } = await axiosInstance.post('/api/clients/clients/', clientData);
+export const updateClient = async (id, clientData) => {
+  const { data } = await axiosInstance.put(`/api/clients/clients/${id}/`, clientData);
+export const deleteClient = async (id) => {
+  const { data } = await axiosInstance.delete(`/api/clients/clients/${id}/`);
+
+========== C:\Users\naimd\port-management\frontend\src\admin\api\fleetApi.js ==========
+import axiosInstance from '../../api/axiosInstance';
+  const { data } = await axiosInstance.get('/api/fleet/boats/');
+  const { data } = await axiosInstance.get(`/api/fleet/boats/${id}/`);
+export const createBoat = async (boatData) => {
+  const { data } = await axiosInstance.post('/api/fleet/boats/', boatData);
+export const updateBoat = async (id, boatData) => {
+  const { data } = await axiosInstance.put(`/api/fleet/boats/${id}/`, boatData);
+export const deleteBoat = async (id) => {
+  const { data } = await axiosInstance.delete(`/api/fleet/boats/${id}/`);
+  const { data } = await axiosInstance.get(`/api/fleet/boats/${id}/positions/`);
+export const addBoatPosition = async (id, positionData) => {
+  const { data } = await axiosInstance.post(`/api/fleet/boats/${id}/add_position/`, positionData);
+
+========== C:\Users\naimd\port-management\frontend\src\admin\api\partnersApi.js ==========
+import axiosInstance from '../../api/axiosInstance';
+  const { data } = await axiosInstance.get('/api/partners/owners/');
+export const createOwner = async (ownerData) => {
+  const { data } = await axiosInstance.post('/api/partners/owners/', ownerData);
+export const updateOwner = async (id, ownerData) => {
+  const { data } = await axiosInstance.put(`/api/partners/owners/${id}/`, ownerData);
+export const deleteOwner = async (id) => {
+  const { data } = await axiosInstance.delete(`/api/partners/owners/${id}/`);
+  const { data } = await axiosInstance.get('/api/partners/shipping-companies/');
+export const createShippingCompany = async (companyData) => {
+  const { data } = await axiosInstance.post('/api/partners/shipping-companies/', companyData);
+export const updateShippingCompany = async (id, companyData) => {
+  const { data } = await axiosInstance.put(`/api/partners/shipping-companies/${id}/`, companyData);
+export const deleteShippingCompany = async (id) => {
+  const { data } = await axiosInstance.delete(`/api/partners/shipping-companies/${id}/`);
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\AdminDashboard.jsx ==========
+import React, { useState, useMemo, useEffect } from 'react'
+import api from '../../api/axiosInstance'
+  const [notifications, setNotifications] = useState([])
+  const [isNotifOpen, setIsNotifOpen] = useState(false)
+  const fetchNotifications = async () => {
+  useEffect(() => {
+    fetchNotifications()
+    const interval = setInterval(fetchNotifications, 30000)
+  const handleNotifClick = async (notif) => {
+      await handleMarkAsRead(notif.id)
+  const [containers, setContainers] = useState([
+  const [searchQuery, setSearchQuery] = useState('')
+  const [statusFilter, setStatusFilter] = useState('Tous')
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [formData, setFormData] = useState({
+  const handleCreateContainer = (e) => {
+    if (!formData.vessel || !formData.cargo || !formData.bay) return
+      vessel: formData.vessel,
+      cargo: formData.cargo,
+      bay: formData.bay,
+      status: formData.status,
+    setFormData({ vessel: '', cargo: '', bay: '', status: 'Ã€ quai' })
+    setIsModalOpen(false)
+  const handleDelete = (id) => {
+            <button className="clear-search" onClick={() => setSearchQuery('')}>&times;</button>
+              onClick={() => setIsNotifOpen(!isNotifOpen)}
+                    onClick={() => handleNotifClick(notif)}
+                      {new Date(notif.created_at).toLocaleString('fr-FR')}
+      {/* Contenu principal du tableau de bord */}
+            <h1 className="page-title">Tableau de bord Smart Port</h1>
+          <button className="primary-action-btn" onClick={() => setIsModalOpen(true)}>
+        <div className="charts-grid">
+          <div className="card-panel chart-panel">
+            <div className="svg-chart-container">
+              <svg viewBox="0 0 500 150" className="area-chart-svg">
+                  <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                <path d="M0,120 Q 80,40 160,80 T 320,30 T 500,70 L 500,150 L 0,150 Z" fill="url(#chartGradient)" />
+              <div className="chart-labels">
+        {/* Tableau filtrable */}
+        <div className="card-panel table-panel mt-4">
+                  onClick={() => setStatusFilter(status)}
+          <div className="table-responsive">
+            <table className="custom-table">
+                        <button className="delete-btn" title="Supprimer" onClick={() => handleDelete(op.id)}>
+                    <td colSpan="7" className="empty-table-msg">Aucun enregistrement correspondant trouvÃ©.</td>
+            </table>
+      {/* Formulaire modal Smart Port repensÃ© */}
+      {isModalOpen && (
+          className="modal-backdrop" 
+            padding: '1rem'
+            className="modal-card" 
+              className="modal-header" 
+                padding: '1.25rem 1.5rem',
+                onClick={() => setIsModalOpen(false)}
+            {/* Form */}
+            <form onSubmit={handleCreateContainer} className="modal-form" style={{ padding: '1.5rem' }}>
+                <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+                      padding: '0 0.875rem',
+                      value={formData.vessel}
+                      onChange={(e) => setFormData({ ...formData, vessel: e.target.value })}
+                        padding: '0.625rem 0.875rem',
+                <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+                      padding: '0 0.875rem',
+                      value={formData.cargo}
+                      onChange={(e) => setFormData({ ...formData, cargo: e.target.value })}
+                        padding: '0.625rem 0.875rem',
+                  <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+                        padding: '0 0.75rem',
+                        value={formData.bay}
+                        onChange={(e) => setFormData({ ...formData, bay: e.target.value })}
+                          padding: '0.625rem 0.75rem',
+                  <div className="form-group" style={{ display: 'flex', flexDirection: 'column', gap: '0.375rem' }}>
+                        padding: '0 0.75rem',
+                        value={formData.status}
+                        onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                          padding: '0.625rem 0.75rem',
+                  paddingTop: '1.25rem',
+                  onClick={() => setIsModalOpen(false)}
+                    padding: '0.625rem 1.25rem',
+                    padding: '0.625rem 1.25rem',
+            </form>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\AgenciesOverviewPage.jsx ==========
+import React, { useEffect, useState, useMemo } from 'react';
+import axiosInstance from '../../api/axiosInstance';
+  const [agencies, setAgencies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
+      const response = await axiosInstance.get('/api/companies/agencies/');
+  useEffect(() => {
+        agency.address?.toLowerCase().includes(term) ||
+      {/* 2. TABLEAU DE BORD (CARTES KPI) */}
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 4. TABLEAU DES AGENCES */}
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                          {agency.address && (
+                              {agency.address}
+                              padding: '2px 10px',
+              </table>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\AuditLogPage.jsx ==========
+import { useEffect, useState, useMemo } from 'react'
+import axiosInstance from '../../api/axiosInstance'
+  const [logs, setLogs] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [filterEntity, setFilterEntity] = useState('')
+  const [filterUser, setFilterUser] = useState('')
+  const [filterAction, setFilterAction] = useState('')
+  const [currentPage, setCurrentPage] = useState(1)
+  const [itemsPerPage, setItemsPerPage] = useState(10)
+  // Modal dÃ©tails
+  const [selectedLog, setSelectedLog] = useState(null)
+  useEffect(() => {
+        const res = await axiosInstance.get('/api/monitoring/audit-logs/')
+  const sensitiveActionsCount = logs.filter((l) => ['DELETE', 'PATCH', 'PUT'].includes((l.action || '').toUpperCase())).length
+  const lastActivityTime = logs.length > 0 && logs[0].created_at 
+    ? new Date(logs[0].created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true })
+  const lastActivityDate = logs.length > 0 && logs[0].created_at
+    ? new Date(logs[0].created_at).toLocaleDateString('fr-FR')
+  const handleResetFilters = () => {
+  // Rendu des badges d'actions conformes au systÃ¨me de design
+    if (act.includes('POST') || act.includes('CREATE')) {
+    } else if (act.includes('UPDATE') || act.includes('PUT')) {
+    } else if (act.includes('DELETE')) {
+        style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+    paddingRight: '2.25rem'
+      {/* 3. TABLEAU DE BORD / CARTES KPI (KPI DASHBOARD) */}
+        {/* Filtres contextuels avec dimensions uniformes */}
+            className="form-select form-select-sm rounded-3 bg-white border shadow-sm"
+            className="form-select form-select-sm rounded-3 bg-white border shadow-sm"
+            className="form-select form-select-sm rounded-3 bg-white border shadow-sm"
+              onClick={handleResetFilters}
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 5. DESIGN ET TYPOGRAPHIE DES TABLEAUX */}
+        {/* Corps de la carte et Tableau */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                    const dateStr = log.created_at ? new Date(log.created_at).toLocaleString('fr-FR') : 'â€”'
+                            onClick={() => setSelectedLog(log)}
+                          <span className="tabular-nums">{log.ip_address || '127.0.0.1'}</span>
+                            onClick={() => setSelectedLog(log)}
+            </table>
+          {/* Pied du tableau : Informations & Pagination */}
+                className="form-select form-select-sm rounded-2 bg-white border"
+                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                    onClick={() => setCurrentPage(page)}
+                    onClick={() => setCurrentPage(totalPages)}
+                  onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+      {/* MODALE DÃ‰TAILS D'ACTIVITÃ‰ */}
+        <div className="modal d-block show" tabIndex="-1" style={{ backgroundColor: 'rgba(15, 23, 42, 0.5)', zIndex: 1050 }}>
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content rounded-4 border-0 shadow">
+              <div className="modal-header border-bottom pt-3 px-4 pb-3">
+                <h5 className="modal-title fw-bold text-dark fs-6 d-flex align-items-center gap-2">
+                <button type="button" className="btn-close shadow-none" onClick={() => setSelectedLog(null)}></button>
+              <div className="modal-body p-4" style={{ fontSize: '0.875rem' }}>
+                  <div className="text-dark fw-medium">{new Date(selectedLog.created_at).toLocaleString('fr-FR')}</div>
+                  <div className="text-dark tabular-nums">{selectedLog.ip_address || '127.0.0.1'}</div>
+              <div className="modal-footer border-top px-4 py-3">
+                  onClick={() => setSelectedLog(null)}
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\ClientsOverviewPage.jsx ==========
+import React, { useEffect, useState, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchClients } from '../../features/clients/clientsSlice';
+  const dispatch = useDispatch();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  useEffect(() => {
+    dispatch(fetchClients());
+  }, [dispatch]);
+  useEffect(() => {
+        c.address?.toLowerCase().includes(term)
+          GÃ©rez votre liste de clients, coordonnÃ©es et informations.
+      {/* 2. TABLEAU DE BORD (KPI) */}
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 4. TABLEAU DES CLIENTS */}
+            <div className="table-responsive">
+              <table className="table align-middle table-hover mb-0">
+                                  padding: '2px 10px',
+                            {client.address || 'â€”'}
+                              {client.created_at
+                                ? new Date(client.created_at).toLocaleDateString('fr-FR')
+                              {client.created_at
+                                ? new Date(client.created_at).toLocaleTimeString('fr-FR', {
+              </table>
+                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                    onClick={() => setCurrentPage(page)}
+                  onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                  className="form-select form-select-sm border rounded-3 ms-2 bg-white text-secondary"
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\CompaniesPage.jsx ==========
+import { useState, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { fetchCompany, updateCompany } from '../../features/company/companySlice'
+  const dispatch = useDispatch()
+  const [form, setForm] = useState({ name: '', address: '', phone: '', email: '' })
+  const [logoFile, setLogoFile] = useState(null)
+  const [logoPreview, setLogoPreview] = useState(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const [message, setMessage] = useState({ type: '', text: '' })
+  useEffect(() => {
+    dispatch(fetchCompany())
+  }, [dispatch])
+  // Synchronisation du formulaire dÃ¨s que le store Redux est mis Ã  jour
+  useEffect(() => {
+      setForm({
+        address: company.address || '',
+  const handleFileChange = (file) => {
+      setLogoPreview(URL.createObjectURL(file))
+  const handleDragOver = (e) => { e.preventDefault(); setIsDragging(true) }
+  const handleDragLeave = () => { setIsDragging(false) }
+  const handleDrop = (e) => {
+      handleFileChange(e.dataTransfer.files[0])
+  const handleSubmit = async (e) => {
+    const formData = new FormData()
+    formData.append('name', form.name)
+    formData.append('address', form.address)
+    formData.append('phone', form.phone)
+    formData.append('email', form.email)
+      formData.append('logo', logoFile)
+    const result = await dispatch(updateCompany(formData))
+    if (updateCompany.fulfilled.match(result)) {
+      setMessage({ type: 'danger', text: 'Erreur lors de la mise Ã  jour des informations.' })
+  const handleCancel = () => {
+      setForm({
+        address: company.address || '',
+          <p className="text-muted mb-0" style={{ fontSize: '0.95rem' }}>GÃ©rez les informations gÃ©nÃ©rales de votre sociÃ©tÃ©</p>
+        <form onSubmit={handleSubmit}>
+              <label className="form-label fw-medium d-flex align-items-center gap-2" style={{ color: '#1e293b', fontSize: '0.9rem' }}>
+                className="form-control form-control-lg rounded-3 fs-6"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+              <label className="form-label fw-medium d-flex align-items-center gap-2" style={{ color: '#1e293b', fontSize: '0.9rem' }}>
+                className="form-control form-control-lg rounded-3 fs-6"
+                value={form.address}
+                onChange={(e) => setForm({ ...form, address: e.target.value })}
+              <label className="form-label fw-medium d-flex align-items-center gap-2" style={{ color: '#1e293b', fontSize: '0.9rem' }}>
+                className="form-control form-control-lg rounded-3 fs-6"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              <label className="form-label fw-medium d-flex align-items-center gap-2" style={{ color: '#1e293b', fontSize: '0.9rem' }}>
+                className="form-control form-control-lg rounded-3 fs-6"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+            <label className="form-label fw-medium d-flex align-items-center gap-2 mb-3" style={{ color: '#1e293b', fontSize: '0.9rem' }}>
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  onClick={() => document.getElementById('logoInput').click()}
+                    onChange={(e) => e.target.files && handleFileChange(e.target.files[0])}
+                    Formats acceptÃ©s : PNG, JPG, SVG (max. 2MB)
+              onClick={handleCancel}
+        </form>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\FleetPage.jsx ==========
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import BoatFormModal from '../../components/fleet/BoatFormModal';
+  fetchBoats,
+  createBoat,
+  updateBoat,
+  deleteBoat,
+  fetchOwners,
+  fetchShippingCompanies,
+  const dispatch = useDispatch();
+  const [showModal, setShowModal] = useState(false);
+  const [editingBoat, setEditingBoat] = useState(null);
+  useEffect(() => {
+    dispatch(fetchBoats());
+    dispatch(fetchOwners());
+    dispatch(fetchShippingCompanies());
+  }, [dispatch]);
+  const handleOpenAdd = () => {
+    setEditingBoat(null);
+    setShowModal(true);
+  const handleOpenEdit = (boat) => {
+    setEditingBoat(boat);
+    setShowModal(true);
+  const handleCloseModal = () => {
+    setShowModal(false);
+    setEditingBoat(null);
+  const handleSubmit = async (payload) => {
+      if (editingBoat) {
+        await dispatch(updateBoat({ id: editingBoat.id, ...payload })).unwrap();
+        await dispatch(createBoat(payload)).unwrap();
+      handleCloseModal();
+  const handleDelete = async (boat) => {
+    if (!window.confirm(`Delete ${boat.name}?`)) return;
+      await dispatch(deleteBoat(boat.id)).unwrap();
+        <button className="btn btn-primary" onClick={handleOpenAdd}>
+          <i className="bi bi-plus-lg me-1"></i> Add Boat
+                onEdit={handleOpenEdit}
+                onDelete={handleDelete}
+      <BoatFormModal
+        isOpen={showModal}
+        onClose={handleCloseModal}
+        onSubmit={handleSubmit}
+        initialData={editingBoat}
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\OwnersPage.jsx ==========
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+  fetchOwners,
+  createOwner,
+  updateOwner,
+  deleteOwner,
+import { fetchBoats } from '../../features/fleet/fleetSlice';
+  const dispatch = useDispatch();
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState(null);
+  const [form, setForm] = useState({ name: '', phone: '', email: '', boats: [] });
+  useEffect(() => {
+    dispatch(fetchOwners());
+    dispatch(fetchBoats());
+  }, [dispatch]);
+  const resetForm = () => {
+    setForm({ name: '', phone: '', email: '', boats: [] });
+    setEditing(null);
+    setShowForm(false);
+  const handleEdit = (owner) => {
+    setForm({
+    setEditing(owner);
+    setShowForm(true);
+  const handleSubmit = async (e) => {
+    if (editing) {
+      await dispatch(updateOwner({ id: editing.id, ...form }));
+      await dispatch(createOwner(form));
+    resetForm();
+  const handleDelete = async (owner) => {
+    if (!window.confirm(`Delete ${owner.name}?`)) return;
+    await dispatch(deleteOwner(owner.id));
+        <button className="btn btn-primary" onClick={() => { resetForm(); setShowForm(true); }}>
+          <i className="bi bi-plus-lg me-1"></i> Add Owner
+      {showForm && (
+            <h5>{editing ? 'Edit Owner' : 'New Owner'}</h5>
+            <form onSubmit={handleSubmit}>
+                  <input className="form-control" placeholder="Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value 
+})} required />
+                  <input className="form-control" placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: 
+e.target.value })} />
+                  <input className="form-control" placeholder="Email" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: 
+e.target.value })} />
+                {/* Association obligatoire, dans le MÃŠME formulaire */}
+                  <label className="form-label fw-semibold">Boats</label>
+                    className="form-select"
+                    value={form.boats.map(String)}
+                      setForm({
+                        ...form,
+                        No boats available yet. Create them in Fleet Management first.
+                  <div className="form-text">Select the boat(s) of this owner (Ctrl/Cmd + click for multiple).</div>
+                <button className="btn btn-success" type="submit">{editing ? 'Update' : 'Create'}</button>
+                <button className="btn btn-secondary" type="button" onClick={resetForm}>Cancel</button>
+            </form>
+        <table className="table table-hover">
+                  <button className="btn btn-sm btn-outline-primary me-2" onClick={() => handleEdit(o)}>
+                  <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(o)}>
+        </table>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\PartnersOverviewPage.jsx ==========
+import React, { useEffect, useState, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchOwners, fetchShippingCompanies } from '../../features/partners/partnersSlice';
+  const dispatch = useDispatch();
+  const [activeTab, setActiveTab] = useState('all'); // 'all', 'owners', 'shipping'
+  const [searchTerm, setSearchTerm] = useState('');
+  const [currentPageOwners, setCurrentPageOwners] = useState(1);
+  const [itemsPerPageOwners] = useState(5);
+  const [currentPageShipping, setCurrentPageShipping] = useState(1);
+  const [itemsPerPageShipping] = useState(5);
+  useEffect(() => {
+    dispatch(fetchOwners());
+    dispatch(fetchShippingCompanies());
+  }, [dispatch]);
+  useEffect(() => {
+        o.address?.toLowerCase().includes(term) ||
+      {/* 2. TABLEAU DE BORD (KPI) */}
+            onClick={() => setActiveTab('all')}
+            onClick={() => setActiveTab('owners')}
+            onClick={() => setActiveTab('shipping')}
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* 4. TABLEAUX CÃ”TE Ã€ CÃ”TE (ROW) */}
+          {/* TABLEAU 1: PROPRIÃ‰TAIRES */}
+                  <div className="table-responsive">
+                    <table className="table align-middle table-hover mb-0">
+                              <td className="text-secondary px-2 py-3">{o.address || 'â€”'}</td>
+                    </table>
+          {/* TABLEAU 2: COMPAGNIES MARITIMES */}
+                  <div className="table-responsive">
+                    <table className="table align-middle table-hover mb-0">
+                                    padding: '2px 10px',
+                    </table>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\PermissionsPage.jsx ==========
+import { useEffect, useState, useMemo } from 'react'
+import axiosInstance from '../../api/axiosInstance'
+  const [permissions, setPermissions] = useState([])
+  const [loading, setLoading] = useState(true)
+  // Formulaire (CrÃ©ation / Ã‰dition)
+  const [name, setName] = useState('')
+  const [codename, setCodename] = useState('')
+  const [description, setDescription] = useState('')
+  const [module, setModule] = useState('Utilisateurs')
+  const [editingId, setEditingId] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [filterModule, setFilterModule] = useState('')
+  const [filterStatus, setFilterStatus] = useState('')
+  const [currentPage, setCurrentPage] = useState(1)
+  const [itemsPerPage, setItemsPerPage] = useState(10)
+      const { data } = await axiosInstance.get('/api/accounts/permissions/')
+  useEffect(() => {
+  // Ouverture modale crÃ©ation
+  const openCreate = () => {
+    setEditingId(null)
+    setShowModal(true)
+  // Ouverture modale Ã©dition
+  const handleEdit = (perm) => {
+    setEditingId(perm.id)
+    setShowModal(true)
+  // Soumission du formulaire
+  const handleSubmit = async (event) => {
+      if (editingId) {
+        await axiosInstance.patch(`/api/accounts/permissions/${editingId}/`, payload)
+        await axiosInstance.post('/api/accounts/permissions/', payload)
+      setShowModal(false)
+      setEditingId(null)
+  const handleDelete = async (id) => {
+      await axiosInstance.delete(`/api/accounts/permissions/${id}/`)
+      {/* Dynamic CSS styles for form controls and focus states */}
+        .spm-input-group .form-control,
+        .spm-input-group .form-select {
+        .spm-input-group .form-control:focus,
+        .spm-input-group .form-select:focus {
+        .spm-modal .modal-content {
+        .spm-modal-backdrop {
+          onClick={openCreate}
+            onClick={() => { setFilterModule(''); setCurrentPage(1); }}
+              onClick={() => { setFilterModule(m); setCurrentPage(1); }}
+            className="form-select form-select-sm bg-white rounded-3 border shadow-sm px-2"
+              className="form-control border-0 bg-transparent shadow-none ps-1 pe-2"
+      {/* 5. TABLEAU DE PERMISSIONS */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                            style={{ fontSize: '12px', padding: '2px 10px', minWidth: '38px' }}
+                              onClick={() => handleEdit(perm)}
+                              onClick={() => handleDelete(perm.id)}
+            </table>
+                  onClick={() => setCurrentPage(1)}
+                  onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                    onClick={() => setCurrentPage(page)}
+                  onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+                  onClick={() => setCurrentPage(totalPages)}
+                  className="form-select form-select-sm rounded-2"
+      {/* MODALE CRÃ‰ATION / Ã‰DITION - REDESIGNED EXACTLY ACCORDING TO REFERENCE SPEC */}
+      {showModal && (
+        <div className="modal d-block show spm-modal spm-modal-backdrop" tabIndex="-1" style={{ zIndex: 1050 }}>
+          <div className="modal-dialog modal-dialog-centered modal-lg">
+            <div className="modal-content overflow-hidden">
+              {/* MODAL HEADER */}
+              <div className="modal-header border-bottom px-4 py-3 align-items-center justify-content-between" style={{ backgroundColor: 
+'#ffffff' }}>
+                    <i className={`bi ${editingId ? 'bi-pencil-square' : 'bi-shield-plus'} text-primary fs-5`}></i>
+                    <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.125rem', letterSpacing: '-0.01em' }}>
+                      {editingId ? 'Modifier la permission' : 'Nouvelle permission'}
+                      {editingId ? 'Mettez Ã jour les paramÃ¨tres de la permission systÃ¨me.' : 'DÃ©finissez une nouvelle permission pour le 
+contrÃ´le d\'accÃ¨s.'}
+                  onClick={() => setShowModal(false)}
+              {/* FORM BODY */}
+              <form onSubmit={handleSubmit}>
+                <div className="modal-body p-4" style={{ backgroundColor: '#ffffff' }}>
+                      <label className="form-label fw-semibold text-dark mb-1" style={{ fontSize: '0.875rem' }}>
+                          className="form-control rounded-end py-2" 
+                      <label className="form-label fw-semibold text-dark mb-1" style={{ fontSize: '0.875rem' }}>
+                          className="form-control rounded-end py-2 font-monospace" 
+                      <div className="form-text mt-1 text-muted" style={{ fontSize: '0.75rem' }}>
+                      <label className="form-label fw-semibold text-dark mb-1" style={{ fontSize: '0.875rem' }}>
+                          className="form-select rounded-end py-2" 
+                      <label className="form-label fw-semibold text-dark mb-1" style={{ fontSize: '0.875rem' }}>
+                          className="form-control rounded-end py-2" 
+                <div className="modal-footer border-top px-4 py-3 d-flex align-items-center justify-content-end gap-2" style={{ backgroundColor: 
+'#f8fafc' }}>
+                    onClick={() => setShowModal(false)}
+                    <i className={`bi ${editingId ? 'bi-check-lg' : 'bi-plus-lg'}`}></i>
+                    <span>{editingId ? 'Enregistrer' : 'CrÃ©er'}</span>
+              </form>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\RolesPage.jsx ==========
+import { useEffect, useState, useMemo } from 'react'
+import axiosInstance from '../../api/axiosInstance'
+  const [roles, setRoles] = useState([])
+  const [permissions, setPermissions] = useState([])
+  const [loading, setLoading] = useState(true)
+  // Formulaire (CrÃ©ation / Ã‰dition)
+  const [name, setName] = useState('')
+  const [selectedPerms, setSelectedPerms] = useState([])
+  const [editingId, setEditingId] = useState(null)
+  const [showModal, setShowModal] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [filterRole, setFilterRole] = useState('')
+  const [expandedRoles, setExpandedRoles] = useState({})
+  const [currentPage, setCurrentPage] = useState(1)
+      const { data } = await axiosInstance.get('/api/accounts/roles/')
+      const { data } = await axiosInstance.get('/api/accounts/permissions/')
+  useEffect(() => {
+    const fetchData = async () => {
+    fetchData()
+  const openCreate = () => {
+    setEditingId(null)
+    setShowModal(true)
+  const handleEdit = (role) => {
+    setEditingId(role.id)
+    setShowModal(true)
+  const handleSubmit = async (event) => {
+      if (editingId) {
+        await axiosInstance.patch(`/api/accounts/roles/${editingId}/`, payload)
+        await axiosInstance.post('/api/accounts/roles/', payload)
+      setShowModal(false)
+      setEditingId(null)
+  const handleDelete = async (id) => {
+      await axiosInstance.delete(`/api/accounts/roles/${id}/`)
+        .sp-input-group .form-control, .sp-select {
+        .sp-input-group .form-control:focus, .sp-select:focus {
+            onClick={openCreate}
+            onClick={() => {
+            className="form-select form-select-sm border bg-white rounded-3 text-secondary shadow-sm sp-select"
+            className="form-control border-0 bg-transparent shadow-none"
+                                padding: '6px 14px',
+                              onClick={() => toggleExpandRole(role.id)}
+                                padding: '6px 14px',
+                          onClick={() => handleEdit(role)}
+                          onClick={() => handleDelete(role.id)}
+                            onClick={() => toggleExpandRole(role.id)}
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+              onClick={() => setCurrentPage(page)}
+            onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+      {/* MODALE DE CRÃ‰ATION / Ã‰DITION (DESIGN UI EXACT - SMART PORT MANAGEMENT) */}
+      {showModal && (
+            className="modal-backdrop fade show"
+            onClick={() => setShowModal(false)}
+          <div className="modal fade show d-block" tabIndex="-1" style={{ zIndex: 1050 }}>
+            <div className="modal-dialog modal-lg modal-dialog-centered">
+              <div className="modal-content border-0 rounded-4 shadow-lg overflow-hidden bg-white">
+                {/* MODAL HEADER */}
+                <div className="modal-header border-bottom px-4 py-3 bg-white align-items-center">
+                      <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.125rem', letterSpacing: '-0.01em' }}>
+                        {editingId ? 'Modifier le rÃ´le' : 'Nouveau rÃ´le'}
+                    onClick={() => setShowModal(false)}
+                <form onSubmit={handleSubmit}>
+                  <div className="modal-body p-4" style={{ backgroundColor: '#ffffff' }}>
+                      <label className="form-label fw-semibold text-dark small mb-1">
+                          className="form-control border-start-0 ps-2"
+                        <label className="form-label fw-semibold text-dark small mb-0">
+                            onClick={toggleSelectAll}
+                                    onClick={() => togglePerm(perm.id)}
+                                    style={{ cursor: 'pointer', padding: '10px 12px' }}
+                                      className="form-check-input mt-1 cursor-pointer flex-shrink-0"
+                                      className="form-check-label cursor-pointer w-100 me-1"
+                  {/* MODAL FOOTER */}
+                  <div className="modal-footer border-top px-4 py-3 bg-white d-flex justify-content-end gap-2">
+                      onClick={() => setShowModal(false)}
+                      <i className={`bi bi-${editingId ? 'check-lg' : 'plus-lg'}`}></i>
+                      <span>{editingId ? 'Enregistrer' : 'CrÃ©er'}</span>
+                </form>
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\TrackingPage.jsx ==========
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchBoats } from '../../features/fleet/fleetSlice';
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(fetchBoats());
+  }, [dispatch]);
+
+========== C:\Users\naimd\port-management\frontend\src\admin\pages\UsersPage.jsx ==========
+import { useEffect, useState, useMemo } from 'react'
+import axiosInstance from '../../api/axiosInstance'
+const emptyForm = {
+  const [users, setUsers] = useState([])
+  const [roles, setRoles] = useState([])
+  const [agencies, setAgencies] = useState([])
+  const [form, setForm] = useState(emptyForm)
+  const [editingId, setEditingId] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [showModal, setShowModal] = useState(false)
+  const [searchTerm, setSearchTerm] = useState('')
+  const [roleFilter, setRoleFilter] = useState('')
+  const [statusFilter, setStatusFilter] = useState('')
+  const [itemsPerPage, setItemsPerPage] = useState(10)
+  const [currentPage, setCurrentPage] = useState(1)
+  const loadData = async () => {
+        axiosInstance.get('/api/accounts/users/'),
+        axiosInstance.get('/api/accounts/roles/'),
+        axiosInstance.get('/api/companies/agencies/'),
+  useEffect(() => {
+      await loadData()
+  const handleChange = (event) => {
+    setForm((current) => ({ ...current, [name]: value }))
+  const handleOpenCreateModal = () => {
+    setEditingId(null)
+    setForm(emptyForm)
+    setShowModal(true)
+  const handleSubmit = async (event) => {
+    const payload = { ...form }
+    if (editingId && !payload.password) delete payload.password
+      if (editingId) {
+        await axiosInstance.patch(`/api/accounts/users/${editingId}/`, payload)
+        await axiosInstance.post('/api/accounts/users/', payload)
+      setForm(emptyForm)
+      setEditingId(null)
+      setShowModal(false)
+      await loadData()
+  const handleEdit = (user) => {
+    setEditingId(user.id)
+    setForm({
+    setShowModal(true)
+  const handleDelete = async (id) => {
+      await axiosInstance.delete(`/api/accounts/users/${id}/`)
+      await loadData()
+  const handleExportCSV = () => {
+    const link = document.createElement('a')
+    document.body.removeChild(link)
+  const formatLastLogin = (dateString) => {
+            onClick={handleOpenCreateModal}
+            onClick={handleExportCSV}
+      {/* TABLEAU DE BORD / CARTES KPI */}
+            onClick={() => {
+            onClick={() => {
+            onClick={() => {
+            className="form-select form-select-sm border bg-white rounded-3 text-secondary shadow-sm"
+            className="form-control border-0 bg-transparent shadow-none"
+      {/* TABLEAU */}
+          <div className="table-responsive">
+            <table className="table align-middle table-hover mb-0">
+                                padding: '2px 10px',
+                              padding: '2px 10px',
+                            {formatLastLogin(user.last_login)}
+                              onClick={() => handleEdit(user)}
+                              onClick={() => handleDelete(user.id)}
+            </table>
+                onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+                  onClick={() => setCurrentPage(page)}
+                onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+      {/* FENÃŠTRE MODALE MODERNE - SMART PORT MANAGEMENT */}
+      {showModal && (
+            className="modal-backdrop fade show"
+            onClick={() => setShowModal(false)}
+          <div className="modal fade show d-block" tabIndex="-1" style={{ zIndex: 1050 }}>
+            <div className="modal-dialog modal-lg modal-dialog-centered">
+                className="modal-content border-0 shadow-lg bg-white"
+                {/* EN-TÃŠTE DE LA MODALE */}
+                  className="modal-header px-4 py-3 border-bottom d-flex align-items-center justify-content-between"
+                      <i className={`bi ${editingId ? 'bi-person-gear' : 'bi-person-plus-fill'} fs-5`}></i>
+                      <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.125rem', letterSpacing: '-0.01em' }}>
+                        {editingId ? 'Modifier un utilisateur' : 'Ajouter un utilisateur'}
+                        {editingId
+                          ? 'Mettez Ã  jour les informations du compte utilisateur.'
+                          : 'Renseignez les informations requises pour crÃ©er un compte.'}
+                    onClick={() => setShowModal(false)}
+                {/* CORPS DE LA MODALE */}
+                <form onSubmit={handleSubmit}>
+                  <div className="modal-body p-4" style={{ backgroundColor: '#ffffff' }}>
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-control border-start-0 shadow-none"
+                            value={form.username}
+                            onChange={handleChange}
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-control border-start-0 shadow-none"
+                            value={form.email}
+                            onChange={handleChange}
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-control border-start-0 shadow-none"
+                            value={form.first_name}
+                            onChange={handleChange}
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-control border-start-0 shadow-none"
+                            value={form.last_name}
+                            onChange={handleChange}
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-control border-start-0 shadow-none"
+                            value={form.phone}
+                            onChange={handleChange}
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-select border-start-0 shadow-none"
+                            value={form.role}
+                            onChange={handleChange}
+                        <label className="form-label fw-semibold text-dark small mb-1">
+                            className="form-select border-start-0 shadow-none"
+                            value={form.agency}
+                            onChange={handleChange}
+                      {!editingId && (
+                          <label className="form-label fw-semibold text-dark small mb-1">
+                              className="form-control border-start-0 shadow-none"
+                              value={form.password}
+                              onChange={handleChange}
+                    className="modal-footer px-4 py-3 border-top d-flex align-items-center justify-content-end gap-2"
+                      onClick={() => setShowModal(false)}
+                      <span>{editingId ? 'Enregistrer les modifications' : 'CrÃ©er l\'utilisateur'}</span>
+                </form>
+
+========== C:\Users\naimd\port-management\frontend\src\components\companies\AgencyModal.jsx ==========
+import React, { useState, useEffect } from 'react';
+export default function AgencyModal({
+  onSubmit,
+  const [formData, setFormData] = useState({
+    address: '',
+  useEffect(() => {
+      setFormData({
+        address: initialData.address || '',
+      setFormData({
+        address: '',
+  const handleChange = (e) => {
+    setFormData((prev) => ({
+  const handleSubmit = (e) => {
+    onSubmit(formData);
+      className="modal show d-block"
+      <div className="modal-dialog modal-dialog-centered modal-lg">
+        <div className="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+          <div className="modal-header border-bottom px-4 py-3 bg-white align-items-center">
+                <h5 className="modal-title fw-bold text-dark mb-0" style={{ fontSize: '1.1rem' }}>
+                    ? "Mettre Ã  jour les informations de l'agence maritime"
+                    : 'Saisissez les informations de la nouvelle agence maritime'}
+              onClick={onClose}
+          {/* Form */}
+          <form onSubmit={handleSubmit}>
+            <div className="modal-body p-4 bg-white">
+                <label className="form-label text-dark fw-semibold small mb-1">
+                    className="form-control bg-light border-start-0 rounded-end-3 py-2"
+                    value={formData.name}
+                    onChange={handleChange}
+                  <label className="form-label text-dark fw-semibold small mb-1">
+                      className="form-control bg-light border-start-0 rounded-end-3 py-2"
+                      value={formData.city}
+                      onChange={handleChange}
+                  <label className="form-label text-dark fw-semibold small mb-1">
+                      className="form-control bg-light border-start-0 rounded-end-3 py-2"
+                      value={formData.phone}
+                      onChange={handleChange}
+                <label className="form-label text-dark fw-semibold small mb-1">
+                    className="form-control bg-light border-start-0 rounded-end-3 py-2"
+                    value={formData.email}
+                    onChange={handleChange}
+                <label className="form-label text-dark fw-semibold small mb-1">
+                    className="form-control bg-light border-start-0 rounded-end-3 py-2"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleChange}
+                <div className="form-check form-switch mb-0">
+                    className="form-check-input"
+                    checked={formData.is_active}
+                    onChange={handleChange}
+            <div className="modal-footer bg-light border-top px-4 py-3 d-flex justify-content-end gap-2">
+                onClick={onClose}
+          </form>
+
+========== C:\Users\naimd\port-management\frontend\src\components\employee\CargoChart.jsx ==========
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from 'recharts'
+export default function CargoChart({ cargoData = [] }) {
+  const chartData = cargoData.map((item, index) => ({
+            {chartData.length} catÃ©gories
+        {chartData.length === 0 ? (
+              <BarChart layout="vertical" data={chartData} margin={{ top: 0, right: 20, left: 10, bottom: 0 }}>
+                  formatter={(value, name, item) => [`${value}% (${item.payload.quantity})`, 'Part']}
+                  {chartData.map((entry, index) => (
+              </BarChart>
+
+========== C:\Users\naimd\port-management\frontend\src\components\employee\OperationalAlerts.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\employee\UpcomingVessels.jsx ==========
+          <div className="table-responsive">
+            <table className="table table-hover align-middle mb-0">
+              <thead className="table-light">
+            </table>
+
+========== C:\Users\naimd\port-management\frontend\src\components\fleet\BoatCard.jsx ==========
+export default function BoatCard({ boat, onEdit, onDelete }) {
+            <button className="btn btn-sm btn-outline-secondary me-1" onClick={() => onEdit(boat)}>
+            <button className="btn btn-sm btn-outline-danger" onClick={() => onDelete(boat)}>
+
+========== C:\Users\naimd\port-management\frontend\src\components\fleet\BoatFormModal.jsx ==========
+import React, { useState, useEffect } from 'react';
+const BoatFormModal = ({ isOpen, onClose, onSubmit, initialData = null, shippingCompanies = [] }) => {
+  const [formData, setFormData] = useState({
+  useEffect(() => {
+      setFormData({
+      setFormData({
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  const handleSubmit = (e) => {
+      ...formData,
+      shipping_company: formData.shipping_company || null,
+      year_built: formData.year_built ? parseInt(formData.year_built, 10) : null,
+      loa: formData.loa !== '' ? parseFloat(formData.loa) : 0,
+      beam: formData.beam !== '' ? parseFloat(formData.beam) : 0,
+      summer_draft: formData.summer_draft !== '' ? parseFloat(formData.summer_draft) : null,
+      grt: formData.grt !== '' ? parseFloat(formData.grt) : null,
+      dwt: formData.dwt !== '' ? parseFloat(formData.dwt) : null,
+      capacity: formData.capacity !== '' ? parseFloat(formData.capacity) : 0,
+    onSubmit(payload);
+    <div className="sp-modal-overlay">
+      <div className="sp-modal-card">
+        <div className="sp-modal-header">
+          <button type="button" className="sp-close-btn" onClick={onClose} aria-label="Fermer">
+        {/* FORM BODY */}
+        <form onSubmit={handleSubmit} noValidate className="sp-modal-form">
+          <div className="sp-modal-body">
+            <div className="sp-form-grid">
+                    value={formData.name}
+                    onChange={handleChange}
+                    value={formData.registration_number}
+                    onChange={handleChange}
+                    value={formData.imo}
+                    onChange={handleChange}
+                    value={formData.mmsi}
+                    onChange={handleChange}
+                    value={formData.call_sign}
+                    onChange={handleChange}
+            <div className="sp-form-grid">
+                    value={formData.vessel_type}
+                    onChange={handleChange}
+                    value={formData.shipping_company}
+                    onChange={handleChange}
+                    value={formData.flag}
+                    onChange={handleChange}
+                    value={formData.status}
+                    onChange={handleChange}
+                    value={formData.year_built}
+                    onChange={handleChange}
+            <div className="sp-form-grid">
+                    value={formData.loa}
+                    onChange={handleChange}
+                    value={formData.beam}
+                    onChange={handleChange}
+                    value={formData.summer_draft}
+                    onChange={handleChange}
+                    value={formData.grt}
+                    onChange={handleChange}
+                    value={formData.dwt}
+                    onChange={handleChange}
+                    value={formData.capacity}
+                    onChange={handleChange}
+          <div className="sp-modal-footer">
+            <button type="button" className="sp-btn sp-btn-secondary" onClick={onClose}>
+        </form>
+        .sp-modal-overlay {
+          padding: 20px;
+        .sp-modal-card {
+          animation: spModalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        @keyframes spModalIn {
+          from { opacity: 0; transform: translateY(8px) scale(0.99); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+        .sp-modal-header {
+          padding: 20px 28px;
+          padding: 8px;
+        .sp-modal-form {
+        .sp-modal-body {
+          padding: 24px 28px;
+          padding-bottom: 8px;
+        /* FORM GRID */
+        .sp-form-grid {
+          .sp-form-grid { grid-template-columns: 1fr; }
+          padding: 0 14px;
+          padding: 0 36px 0 14px;
+        .sp-modal-footer {
+          padding: 16px 28px;
+          padding: 0 20px;
+export default BoatFormModal;
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\AdminLayout.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\AuthLayout.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\AuthLogo.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\EmployeeLayout.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\FinanceLayout.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\layout.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\ProfileLayout.jsx ==========
+
+========== C:\Users\naimd\port-management\frontend\src\components\layout\Sidebar.jsx ==========
+import { useEffect } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import { fetchCompany } from '../../features/company/companySlice'
+  const dispatch = useDispatch()
+  useEffect(() => {
+      dispatch(fetchCompany())
+  }, [dispatch, company])
+  const handleLogout = () => {
+        <button onClick={handleLogout} className="sidebar-item logout-item">
+
+========== C:\Users\naimd\port-management\frontend\src\components\ports\BerthSlotGrid.jsx ==========
+import { useState, useRef, useEffect } from 'react'
+function SlotPopover({ slot, statusCfg, isFree, onEdit, onDelete }) {
+        {isFree && (onEdit || onDelete) && (
+              {onEdit && (
+                  onClick={(e) => { e.stopPropagation(); onEdit(slot) }}
+              {onDelete && (
+                  onClick={(e) => { e.stopPropagation(); onDelete(slot) }}
+function SlotCell({ slot, onSlotClick, onEdit, onDelete }) {
+  const [showPopover, setShowPopover] = useState(false)
+          transition: 'transform 0.18s, box-shadow 0.18s, opacity 0.18s',
+        onClick={() => {
+            padding: '0 2px',
+        containerPadding={12}
+            onEdit={onEdit}
+            onDelete={onDelete}
+  onEdit,
+  onDelete,
+            onEdit={onEdit}
+            onDelete={onDelete}
+
+========== C:\Users\naimd\port-management\frontend\src\components\tracking\TrackingMap.jsx ==========
+const createBoatIcon = (heading = 0, isSelected = false) => {
+        transform: rotate(${heading}deg);
+                  eventHandlers={{
+                icon={createBoatIcon(heading, isSelected)}
+                eventHandlers={{
+
+========== C:\Users\naimd\port-management\frontend\src\components\ProtectedRoute.jsx ==========
+import { Navigate } from 'react-router-dom'
+ * allowedRoles : tableau de noms de rÃ´les autorisÃ©s, ex: ['Admin']
+    return <Navigate to="/login" replace />
+    return <Navigate to="/unauthorized" replace />
+
+========== C:\Users\naimd\port-management\frontend\src\components\RoleRoute.jsx ==========
+import { Navigate } from 'react-router-dom'
+    return <Navigate to="/login" replace />
+      return <Navigate to="/unauthorized" replace />
+
+

@@ -1,0 +1,12 @@
+Port Management - correctifs novembre 2026 (Ports/Employee/Admin)
+- Base: port-management-ports-paginated.zip
+- Routes React, Bootstrap et CSS existants conserves
+- Espace Port: pagination, statistiques SQL, permissions
+- Profil: detail des erreurs mot de passe
+- Admin Dashboard: KPI reelles, containers persistants
+- Ports: 4 originaux et 169 catalogue (max 5/pays, 5 Tunisie)
+- Fleet: 2 bateaux originaux restaures si absents
+- Demo optionnelle via update.ps1 -DemoPortSpace
+- 37 tests Django reussis sur SQLite isolee
+- Pas de build Docker ni test navigateur realises dans cet environnement
+Voir IMPORTANT_MISE_A_JOUR_ET_TESTS.md

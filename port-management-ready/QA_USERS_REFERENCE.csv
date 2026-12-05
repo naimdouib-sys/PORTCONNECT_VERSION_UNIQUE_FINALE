@@ -1,0 +1,8 @@
+﻿username,first_name,last_name,role,agency,phone,email
+qa_admin,Amira,Ben Salem,Administrateur Système,PMQA - Agence Tunis,00000001,qa_admin@pmqa.example.test
+qa_flotte,Sami,Trabelsi,Responsable Flotte,PMQA - Agence Bizerte,00000002,qa_flotte@pmqa.example.test
+qa_operations,Nour,Mansouri,Coordinateur Opérations,PMQA - Agence Sfax,00000003,qa_operations@pmqa.example.test
+qa_tracking,Leila,Jebali,Responsable Tracking,PMQA - Agence Tunis,00000004,qa_tracking@pmqa.example.test
+qa_cargo,Youssef,Hammami,Gestionnaire Cargaisons,PMQA - Agence Sfax,00000005,qa_cargo@pmqa.example.test
+qa_clients,Ines,Gharbi,Gestionnaire Clients,PMQA - Agence Bizerte,00000006,qa_clients@pmqa.example.test
+qa_finance,Mahdi,Kacem,Responsable Financier,PMQA - Agence Tunis,00000007,qa_finance@pmqa.example.test

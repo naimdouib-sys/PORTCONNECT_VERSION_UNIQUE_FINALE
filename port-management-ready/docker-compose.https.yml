@@ -1,0 +1,9 @@
+# Requires valid TLS certificates in ./certs. See README_DEPLOY.md.
+services:
+  nginx:
+    ports:
+      - '${HTTPS_BIND_ADDRESS:-0.0.0.0}:80:80'
+      - '${HTTPS_BIND_ADDRESS:-0.0.0.0}:443:443'
+    volumes:
+      - ./nginx/https.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs:/etc/nginx/certs:ro

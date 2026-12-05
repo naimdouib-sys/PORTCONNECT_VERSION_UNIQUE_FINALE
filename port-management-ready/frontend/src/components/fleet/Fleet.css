@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Fleet.css — aligné sur les classNames réels de FleetPage.jsx
+   ========================================================================== */
+
+.fleet-page-container {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Font utilitaire manquante de Bootstrap */
+.tiny {
+  font-size: 0.72rem;
+}
+
+/* ---- Cartes stats (Total / Active / In Transit / Maintenance) ---- */
+.stat-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---- Donut chart "Fleet Status" ---- */
+.donut-chart-container {
+  flex-shrink: 0;
+}
+
+.donut-chart {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: conic-gradient(#10b981 0% 57%, #f59e0b 57% 86%, #ef4444 86% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-hole {
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ---- Badges de statut (colonne Status du tableau) ---- */
+.fleet-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fleet-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-active {
+  background-color: #d1fae5;
+  color: #047857;
+}
+.status-active .dot { background-color: #10b981; }
+
+.status-transit {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+.status-transit .dot { background-color: #f59e0b; }
+
+.status-maintenance {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+.status-maintenance .dot { background-color: #ef4444; }
+
+.status-inactive {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+/* ---- Tableau Fleet List ---- */
+.fleet-table thead th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #94a3b8;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.75rem;
+}
+
+.fleet-table td {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.fleet-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.vessel-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  display: inline-block;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.btn-icon:hover {
+  background-color: #e2e8f0 !important;
+}
+
+/* ---- Barre de recherche du tableau ---- */
+.search-box {
+  min-width: 220px;
+}
+
+.search-box .input-group-text {
+  border-color: #e2e8f0;
+}
+
+.search-box input {
+  border-color: #e2e8f0;
+}
+
+.search-box input:focus {
+  box-shadow: none;
+  border-color: #cbd5e1;
+}
+
+/* ---- Activité récente ---- */
+.activity-timeline {
+  position: relative;
+}
+
+.activity-item {
+  position: relative;
+}
+
+.activity-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* ---- Cartes génériques (stats, fleet list, activity) ---- */
+.fleet-page-container .card {
+  transition: box-shadow 0.15s ease;
+}
+
+.fleet-page-container .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+}

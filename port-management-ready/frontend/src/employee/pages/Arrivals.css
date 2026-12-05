@@ -1,0 +1,156 @@
+.arrivals-container {
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.page-title {
+  color: #0f172a;
+}
+
+.title-underline {
+  width: 28px;
+  height: 3px;
+  background-color: #2563eb;
+  border-radius: 2px;
+}
+
+/* Cartes KPI */
+.kpi-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+
+.kpi-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-blue-subtle {
+  background-color: #eff6ff;
+}
+
+.bg-green-subtle {
+  background-color: #f0fdf4;
+}
+
+.bg-warning-subtle {
+  background-color: #fffbeb;
+}
+
+.bg-red-subtle {
+  background-color: #fef2f2;
+}
+
+.tiny {
+  font-size: 0.75rem;
+}
+
+/* Controls */
+.form-control, .form-select {
+  border-color: #e2e8f0;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Custom Table */
+.custom-arrival-table thead th {
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.custom-arrival-table tbody td {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.arrival-icon-wrapper {
+  color: #2563eb;
+  font-size: 0.9rem;
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Statuts spécifiques */
+.status-planned {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+.status-planned .status-dot {
+  background-color: #64748b;
+}
+
+.status-confirmed {
+  background-color: #f0f9ff;
+  color: #0284c7;
+}
+.status-confirmed .status-dot {
+  background-color: #0ea5e9;
+}
+
+.status-arrived {
+  background-color: #f0fdf4;
+  color: #16a34a;
+}
+.status-arrived .status-dot {
+  background-color: #22c55e;
+}
+
+.status-delayed {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+.status-delayed .status-dot {
+  background-color: #ef4444;
+}
+
+/* Boutons d'actions */
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #2563eb;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  transition: all 0.15s ease;
+}
+
+.btn-icon:hover {
+  background-color: #eff6ff;
+  border-color: #bfdbfe;
+}

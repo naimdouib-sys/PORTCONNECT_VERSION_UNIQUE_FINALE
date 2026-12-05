@@ -1,0 +1,17 @@
+.env
+**/node_modules/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+**/dist/
+**/*.pyc
+**/db.sqlite3
+**/*.log
+backend/media/documents/
+certs/
+*.bak
+
+# Local QA secrets & production backups (never commit or package)
+.private/
+backups/
+qa-credentials*.csv

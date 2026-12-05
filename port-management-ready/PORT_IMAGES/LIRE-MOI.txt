@@ -1,0 +1,9 @@
+Images utilisées dans le catalogue Port Management.
+
+Les 4 fichiers dans original/ sont copiés à l’identique de la base d’origine.
+Les 16 fichiers dans illustrations/ sont des images illustratives générées, réutilisées pour plusieurs ports; ce ne sont PAS des photos réelles de chaque port.
+
+Le backend importe automatiquement les images dans le volume Docker /app/media via `seed_ports_catalog`.
+Vous n’avez PAS besoin de les téléverser à la main.
+Ne supprimez pas backend/seed_assets/ports : le script en dépend.
+Le manifeste CSV indique le fichier associé à chacun des 127 ports.

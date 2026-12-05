@@ -1,0 +1,87 @@
+/* Élimine les espaces blancs du conteneur parent quand la page profil est affichée */
+.app-content:has(.profile-wrapper),
+.app-content__inner:has(.profile-wrapper) {
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: #0f172a !important; /* Fond sombre de sécurité */
+}
+
+/* Arrière-plan sombre avec image de port floutée */
+.profile-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 2rem 1.5rem; /* Remplace le padding parent pour espacer le contenu à l'intérieur */
+  box-sizing: border-box;
+  background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)),
+              url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Cartes légères style moderne */
+.profile-card {
+  background-color: #f8fafc !important;
+  backdrop-filter: blur(8px);
+}
+
+/* Cercle Avatar */
+.avatar-circle {
+  width: 72px;
+  height: 72px;
+  background-color: #e0e7ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Libellés */
+.profile-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.profile-input-label {
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+/* Champs de saisie */
+.custom-input {
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+.custom-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.custom-input-icon {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #94a3b8;
+  border-radius: 0.5rem;
+}
+
+/* Bouton Violet / Violet-Bleu */
+.btn-purple {
+  background-color: #5851ea;
+  color: #ffffff;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-purple:hover {
+  background-color: #4338ca;
+  color: #ffffff;
+}
